@@ -3,7 +3,7 @@
 Planificador semanal por bloques: las actividades son bloques que se arrastran y se estiran en horas y en días.
 
 - Vistas de día, semana, mes y año
-- Selección de varios bloques, deshacer y exportación a imagen
+- Selección de varios bloques, deshacer y exportación a imagen o PDF
 - Notas en cada bloque
 - Resumen semanal con las horas de cada actividad
 - Apariencia clara de día y oscura de noche, o fija

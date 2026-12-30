@@ -213,6 +213,9 @@ const cov=(b,d)=>b.day!==null&&b.day<=d&&d<b.day+b.n,ds=d=>D[d].slice(0,3).toLow
 const inWk=(b,w=wk)=>b.day!==null&&(b.rep||b.wk===w),onDay=t=>{const w=mon(t),d=wd(t);return items.filter(b=>cov(b,d)&&inWk(b,w)).sort((a,b)=>a.start-b.start)};
 const put=(b,day,start)=>{b.day=day;b.start=start;b.wk=day===null||b.rep?null:wk};
 let items=[],past=[],nid=1,cur=0,edit=null,drag=null,mute=0,tm;
+// Bloques por defecto: nombre, color y minutos
+const BASE=[['Trabajo',10,240],['Estudios',12,90],['Ejercicio',7,60],['Leer',6,30],['Comida',8,60],['Descanso',11,30],['Tareas de casa',9,60],['Compras',7,60],['Familia y amigos',8,120],['Trámites',6,60],['Transporte',10,30],['Hobby',12,60]];
+const conBase=a=>{const y=new Set(a.map(b=>b.name.trim().toLowerCase()));let i=Math.max(0,...a.map(b=>b.id));return[...a,...BASE.filter(b=>!y.has(b[0].toLowerCase())).map(([name,c,dur])=>({id:++i,name,c,dur,prio:2,pref:'x',day:null,start:null,n:1,note:'',rep:false,wk:null}))]};
 const hit=(day,start,dur,id,rep,n=1)=>items.find(b=>!(id instanceof Set?id.has(b.id):b.id===id)&&b.day!==null&&b.day<day+n&&day<b.day+b.n&&(rep||inWk(b))&&b.start<start+dur&&start<b.start+b.dur);
 const free=(day,start,dur,id,rep=false,n=1)=>day+n<=7&&start>=T0&&start+dur<=T1&&!hit(day,start,dur,id,rep,n);
 const elOf=id=>[...document.querySelectorAll(`.pc[data-id="${id}"]`)].find(e=>e.offsetParent);
@@ -513,7 +516,10 @@ function start(d={}){if(d?.items)enter();let s=d?.items;if(!s)try{s=JSON.parse(l
  let ant=d?.past||[];
  // Vaciado único: la primera vez que se abre esta versión se quitan todos los bloques; queda una copia y se puede deshacer
  try{if(!localStorage.getItem(KEY+'-vaciado')){if(Array.isArray(s)&&s.length){localStorage.setItem(KEY+'-copia',JSON.stringify(s));ant=[JSON.stringify(s)]}localStorage.setItem(KEY+'-vaciado','1');s=[]}}catch{}
- items=Array.isArray(s)?fix(s):[];past=ant;nid=Math.max(0,...items.map(b=>b.id))+1;if(d?.wk){wk=d.wk;view=d.view||view}cur=d?.cur??wd(hoy());size();draw();$('board').scrollTop=130;if(!d?.items)verAhora();
+ items=Array.isArray(s)?fix(s):[];
+ // Los bloques por defecto se añaden una sola vez en cada dispositivo; si se borran, no vuelven
+ let falta=!Array.isArray(s);try{if(!localStorage.getItem(KEY+'-base')){localStorage.setItem(KEY+'-base','1');falta=true}}catch{}
+ if(falta)items=conBase(items);past=ant;nid=Math.max(0,...items.map(b=>b.id))+1;if(d?.wk){wk=d.wk;view=d.view||view}cur=d?.cur??wd(hoy());size();draw();$('board').scrollTop=130;if(!d?.items)verAhora();
  if(d?.form)open(items.find(b=>b.id===d.form.edit),d.form.v)}
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
