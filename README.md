@@ -8,6 +8,7 @@ Planificador semanal por bloques: las actividades son bloques que se arrastran y
 - Resumen semanal con las horas de cada actividad
 - Diseño propio para teléfonos, con barra inferior
 - Vista de teléfono desde Ajustes, para verla así en el ordenador
+- Hora de inicio y de fin del día, y alarma con sonido, en Ajustes
 - Recordatorios en cada bloque, con Kairos abierta
 - Apariencia clara de día y oscura de noche, o fija
 - Flecha que señala la hora actual en el horario
