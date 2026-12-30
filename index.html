@@ -126,7 +126,8 @@ header{flex-wrap:wrap;gap:6px!important}#nav{flex:1 1 0;gap:0}#nav h2{font-size:
 #login{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}#login>div{width:min(360px,100%)}#login .lo{display:flex;align-items:center;gap:16px;margin-bottom:32px}#login .lo h2{font-size:40px;letter-spacing:-.02em;line-height:1}
 #login form{grid-template-columns:1fr;gap:18px;margin:0}#login label{font-size:16px}#login label input{min-height:50px;margin-top:6px;border-radius:12px;padding:8px 14px}#login .cl{position:relative}#login .cl input{padding-right:92px}#lv{position:absolute;right:3px;bottom:3px;padding:6px 12px;font-size:15px;color:var(--mut)}#login .main{min-height:50px;margin-top:6px}#ls{margin:0;font-size:20px;font-weight:600}#login .ln{min-height:50px;margin-top:-6px;border:1px solid var(--edge)}#lo{justify-self:center;margin:-6px 0;font-size:15px;color:var(--foc);text-decoration:underline;text-underline-offset:3px}#login #lm{margin:0;color:var(--ink);text-align:center}#lm:empty{display:none}#login p{margin:20px 0 0;font-size:14px;color:var(--mut)}
 .dh{position:sticky;top:-22px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-22px -22px 0;padding:12px 12px 8px 22px;background:var(--pan)}#dt,#rh{outline:0}.cz{flex:none;width:44px;padding:0;display:grid;place-items:center}.cz:hover{background:var(--up)}#f{margin-top:0}.fa,.fb{display:contents}
-#pcb,#mc{display:none}.op select{width:auto;flex:none;margin:0}
+#pcb,#mc{display:none}.ni+.be{margin-right:18px}.day .hr .ni{top:6px;bottom:auto}.day .hr.ele .ni{right:28px}.day .hr:has(.ni) b,.day .sh:has(.ni) b{max-width:calc(100% - 16px)}.day .hr:has(.ni+.be) b,.day .sh:has(.ni+.be) b{max-width:calc(100% - 34px)}.op>div{min-width:0}.op b{font-weight:600}.op .ln{flex:none;border:1px solid var(--edge)}
+#avs{position:fixed;inset:14px 0 auto;margin:0 auto;padding:0;border:0;background:none;color:inherit;overflow:visible;z-index:150;width:min(420px,calc(100vw - 24px));display:grid;gap:8px}#avs:empty{display:none}#avs>div{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 12px 12px 16px;box-shadow:0 12px 32px #0007}#avs svg{position:static;width:22px;height:22px;flex:none}#avs p{flex:1;margin:0;font-size:15px;line-height:1.35}#avs b{display:block;font-size:16px;font-weight:600;overflow-wrap:anywhere}#avs span{white-space:pre-line;overflow-wrap:anywhere}#avs button{flex:none;background:var(--bg);color:var(--ink)}.op select{width:auto;flex:none;margin:0}
 #rd{width:min(520px,calc(100vw - 24px))}#rv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-inline:-10px}#rv .ar{width:44px;padding:0;display:grid;place-items:center;flex:none}#rv .ar:hover{background:var(--up)}#rp{font-weight:600}#rt{margin:12px 0 0;color:var(--mut)}#rt strong{font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-right:4px}
 #rl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}#rl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}#rl b{font-weight:600;overflow-wrap:anywhere}#rl span{font-weight:600;font-variant-numeric:tabular-nums}#rl i{grid-column:1/-1;height:10px;border-radius:5px;background:var(--up)}#rl u{display:block;height:100%;min-width:6px;border-radius:5px;background:var(--c)}#rl small{grid-column:1/-1;font-size:14px;color:var(--mut)}#rs{margin:16px 0 0;font-size:14px;color:var(--mut)}#rs:empty{display:none}#msg{pointer-events:none}#msg button{pointer-events:auto}
 @media(min-width:900px){
@@ -168,9 +169,11 @@ aside{padding:14px 16px 0;gap:0}#ah{display:contents}#add{order:1;width:100%;mar
 <div id="cm" class="mn" role="menu" aria-label="Color para los bloques seleccionados" hidden></div>
 <div id="mn" class="mn" role="menu" hidden></div>
 <div id="msg" role="status"></div>
+<div id="avs" role="alert"></div>
 <dialog id="aj" aria-labelledby="at"><h2 id="at">Ajustes</h2>
 <div class="op"><label for="tema">Apariencia<small id="tn"></small></label><select id="tema"><option value="a">Automática</option><option value="c">Clara</option><option value="o">Oscura</option></select></div>
 <div class="op"><label for="dal">Modo para daltónicos<small>Colores que se distinguen mejor y un patrón distinto en cada color.</small></label><input type="checkbox" id="dal"></div>
+<div class="op" id="ro"><div><b>Recordatorios</b><small id="rx"></small></div><button class="ln" id="rb"></button></div>
 <div class="op"><label for="h12">Hora en formato de 12 horas<small>Muestra 1 pm en lugar de 13:00.</small></label><input type="checkbox" id="h12"></div>
 <div id="demo"></div><p style="margin:0 0 18px;font-size:14px;color:var(--mut)">Consejo: mantén un bloque del horario pulsado 1,5 segundos. Si sueltas, queda abierto su menú; si mueves sin soltar, se estira: arriba o abajo cambia la hora, y a los lados lo alarga a los días siguientes. Para elegir varios, usa «Seleccionar varios» en ese menú; en el ordenador también puedes rodearlos con el ratón o pulsar Ctrl y hacer clic.</p><div class="act"><button class="main" id="ok">Listo</button></div></dialog>
 <dialog id="rd" aria-labelledby="rh"><div class="dh"><h2 id="rh" tabindex="-1">Resumen semanal</h2><button type="button" id="rc" class="cz" aria-label="Cerrar" title="Cerrar"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
@@ -188,7 +191,8 @@ aside{padding:14px 16px 0;gap:0}#ah{display:contents}#add{order:1;width:100%;mar
 <label>Repetir<select id="fr"><option value="0">Solo esa semana</option><option value="1">Todas las semanas</option></select></label>
 <label id="tl" class="w">Cuántos bloques crear<select id="ft"></select></label>
 <label id="dl">Día<select id="fy"></select></label><label>Hora<select id="fh"></select></label>
-<label id="nl" class="w">Días seguidos<select id="fs"></select></label>
+<label id="nl">Días seguidos<select id="fs"></select></label>
+<label>Recordatorio<select id="fa"><option value="">Sin aviso</option><option value="0">A la hora</option><option value="5">5 min antes</option><option value="10">10 min antes</option><option value="15">15 min antes</option><option value="30">30 min antes</option><option value="60">1 h antes</option></select></label>
 </div><label class="w no">Nota<textarea id="fo" rows="3" maxlength="500" placeholder="Por ejemplo: llevar los papeles"></textarea></label>
 <div class="act w"><p id="err" role="alert"></p><button type="button" class="ln" id="del">Eliminar</button><button type="button" class="ln" id="dup">Duplicar</button><button type="button" class="ln" id="no">Cancelar</button><button class="main">Guardar</button></div></form></dialog>
 <script>
@@ -196,7 +200,8 @@ aside{padding:14px 16px 0;gap:0}#ah{display:contents}#add{order:1;width:100%;mar
 const $=i=>document.getElementById(i),D=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],T0=360,T1=1380,KEY='maqueta-semana-1';
 const N={6:'Rojo',7:'Naranja',8:'Amarillo',9:'Verde',10:'Azul',11:'Añil',12:'Violeta'},K=Object.keys(N).map(Number);
 const PT={6:'diagonales gruesas',7:'cuadrícula',8:'borde liso',9:'triángulos',10:'bloques',11:'anillos',12:'escalera'};
-const fix=a=>a.map(b=>({...b,c:typeof b.c==='string'?(/^#[0-9a-f]{6}$/i.test(b.c)?b.c:10):N[b.c]?b.c:[10,7,9,12,8,6][b.c]??10})).map(b=>{const w=typeof b.wk==='string'&&/^\d{4}-\d\d-\d\d$/.test(b.wk)?b.wk:null,rep=b.rep??true;return{...b,rep:rep||(b.day!==null&&!w),wk:rep?null:w,n:Math.max(1,Math.min(7-(b.day??0),Math.floor(b.n)||1)),note:typeof b.note==='string'?b.note.slice(0,500):''}}); // los neutros antiguos pasan al color más cercano
+const AV=[0,5,10,15,30,60]; // recordatorio: minutos antes de empezar, o null si no avisa
+const fix=a=>a.map(b=>({...b,c:typeof b.c==='string'?(/^#[0-9a-f]{6}$/i.test(b.c)?b.c:10):N[b.c]?b.c:[10,7,9,12,8,6][b.c]??10})).map(b=>{const w=typeof b.wk==='string'&&/^\d{4}-\d\d-\d\d$/.test(b.wk)?b.wk:null,rep=b.rep??true;return{...b,rep:rep||(b.day!==null&&!w),wk:rep?null:w,n:Math.max(1,Math.min(7-(b.day??0),Math.floor(b.n)||1)),note:typeof b.note==='string'?b.note.slice(0,500):'',av:AV.includes(b.av)?b.av:null}}); // los neutros antiguos pasan al color más cercano
 const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 const st=c=>typeof c==='string'?`--c:${c};--t:${lum(c)>.18?'#141517':'#ffffff'};--p:var(--px)`:`--c:var(--c${c});--t:var(--t${c});--p:var(--p${c})`;
 const getC=()=>{const v=document.querySelector('#fc input:checked').value;return v==='x'?$('fx').value:+v},setC=c=>{if(typeof c==='string'){$('fx').value=c;$('cx').checked=true}else document.querySelector(`#fc input[value="${c}"]`).checked=true};
@@ -215,7 +220,7 @@ const put=(b,day,start)=>{b.day=day;b.start=start;b.wk=day===null||b.rep?null:wk
 let items=[],past=[],nid=1,cur=0,edit=null,drag=null,mute=0,tm;
 // Bloques por defecto: nombre, color y minutos
 const BASE=[['Trabajo',10,240],['Estudios',12,90],['Ejercicio',7,60],['Leer',6,30],['Comida',8,60],['Descanso',11,30],['Tareas de casa',9,60],['Compras',7,60],['Familia y amigos',8,120],['Trámites',6,60],['Transporte',10,30],['Hobby',12,60]];
-const conBase=a=>{const y=new Set(a.map(b=>b.name.trim().toLowerCase()));let i=Math.max(0,...a.map(b=>b.id));return[...a,...BASE.filter(b=>!y.has(b[0].toLowerCase())).map(([name,c,dur])=>({id:++i,name,c,dur,prio:2,pref:'x',day:null,start:null,n:1,note:'',rep:false,wk:null}))]};
+const conBase=a=>{const y=new Set(a.map(b=>b.name.trim().toLowerCase()));let i=Math.max(0,...a.map(b=>b.id));return[...a,...BASE.filter(b=>!y.has(b[0].toLowerCase())).map(([name,c,dur])=>({id:++i,name,c,dur,prio:2,pref:'x',day:null,start:null,n:1,note:'',av:null,rep:false,wk:null}))]};
 const hit=(day,start,dur,id,rep,n=1)=>items.find(b=>!(id instanceof Set?id.has(b.id):b.id===id)&&b.day!==null&&b.day<day+n&&day<b.day+b.n&&(rep||inWk(b))&&b.start<start+dur&&start<b.start+b.dur);
 const free=(day,start,dur,id,rep=false,n=1)=>day+n<=7&&start>=T0&&start+dur<=T1&&!hit(day,start,dur,id,rep,n);
 const elOf=id=>[...document.querySelectorAll(`.pc[data-id="${id}"]`)].find(e=>e.offsetParent);
@@ -223,7 +228,8 @@ let tmk=0;const say=t=>{const as=document.querySelector('aside');$('msg').style.
 const mark=()=>{tmk=Date.now();past.push(JSON.stringify(items));if(past.length>50)past.shift()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch{}};
 const NI='<svg class="ni" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 1.500h10v7.500L8.500 12.500H2zM4.500 5h5M4.500 8h2.500"/></svg>'; // el bloque tiene una nota
-const pc=(b,pos='',n=1,sg=false)=>`<button class="pc ${b.day!==null&&b.n>1?'wd ':''}${sg?'sg ':''}${b.day!==null&&b.dur<60?'sh':b.dur===60?'hr':''}" data-id="${b.id}" style="${st(b.c)};--n:${b.n};${pos}" aria-label="${esc(b.name)}, ${du(b.dur)}${n>1?', '+n+' bloques iguales':''}${b.rep?', se repite':''}${b.day===null?', sin colocar':', '+(b.n>1?'de '+D[b.day].toLowerCase()+' a '+D[b.day+b.n-1].toLowerCase():D[b.day])+' a las '+hm(b.start)}${b.note?'. Nota: '+esc(b.note):''}. Editar"><b>${esc(b.name)}</b>${b.day===null?`<small>${du(b.dur)}${b.n>1?` × ${b.n} días`:''}${{m:', mañana',t:', tarde',n:', noche',x:''}[b.pref]}</small>`:b.dur<60?'':`<small>${hh(b.start,b.start+b.dur)}${b.n>1?', '+rng(b.day,b.n):''}</small>`}${n>1?`<span class="nx" aria-hidden="true">×${n}</span>`:''}${b.note?(b.day!==null&&b.dur>60?`<span class="nt" style="-webkit-line-clamp:${Math.max(1,Math.floor((b.dur/30*SS-55)/18))}">${esc(b.note)}</span>`:'')+NI:''}</button>`;
+const BE='<svg class="ni be" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.500a3.500 3.500 0 0 0-3.500 3.500c0 3-1.500 4-1.500 5h10c0-1-1.500-2-1.500-5A3.500 3.500 0 0 0 7 1.500zM6 12.500h2"/></svg>',IC=b=>(b.note?NI:'')+(b.av!=null?BE:''),cuando=v=>v===0?'a la hora':v===60?'1 h antes':v+' min antes'; // tiene recordatorio
+const pc=(b,pos='',n=1,sg=false)=>`<button class="pc ${b.day!==null&&b.n>1?'wd ':''}${sg?'sg ':''}${b.day!==null&&b.dur<60?'sh':b.dur===60?'hr':''}" data-id="${b.id}" style="${st(b.c)};--n:${b.n};${pos}" aria-label="${esc(b.name)}, ${du(b.dur)}${n>1?', '+n+' bloques iguales':''}${b.rep?', se repite':''}${b.day===null?', sin colocar':', '+(b.n>1?'de '+D[b.day].toLowerCase()+' a '+D[b.day+b.n-1].toLowerCase():D[b.day])+' a las '+hm(b.start)}${b.note?'. Nota: '+esc(b.note):''}${b.av!=null?'. Avisa '+cuando(b.av):''}. Editar"><b>${esc(b.name)}</b>${b.day===null?`<small>${du(b.dur)}${b.n>1?` × ${b.n} días`:''}${{m:', mañana',t:', tarde',n:', noche',x:''}[b.pref]}</small>`:b.dur<60?'':`<small>${hh(b.start,b.start+b.dur)}${b.n>1?', '+rng(b.day,b.n):''}</small>`}${n>1?`<span class="nx" aria-hidden="true">×${n}</span>`:''}${b.note?(b.day!==null&&b.dur>60?`<span class="nt" style="-webkit-line-clamp:${Math.max(1,Math.floor((b.dur/30*SS-55)/18))}">${esc(b.note)}</span>`:''):''}${IC(b)}</button>`;
 function draw(){
  const t=items.filter(b=>b.day===null).sort((a,b)=>b.prio-a.prio);
  const G=new Map();for(const b of t){const k=gk(b);G.has(k)?G.get(k).n++:G.set(k,{b,n:1})}
@@ -233,7 +239,7 @@ function draw(){
   $('d'+d).innerHTML=l.map(b=>pc(b,`top:calc(var(--s)*${(b.start-T0)/30} + 1px);height:calc(var(--s)*${b.dur/30} - 3px)`,1,d!==b.day)).join('');
   $('n'+d).textContent=l.length?du(l.reduce((s,b)=>s+b.dur,0)):'libre'});
  $('undo').disabled=$('un2').disabled=!past.length;show(cur);period();if(sel!==null)pick(sel);save()}
-const gk=b=>JSON.stringify([b.note,b.name,b.c,b.dur,b.prio,b.pref,b.rep,b.n]);
+const gk=b=>JSON.stringify([b.av??null,b.note,b.name,b.c,b.dur,b.prio,b.pref,b.rep,b.n]);
 // Ordenador: calendario del mes en el lateral y alto de las horas para que quepa el día entero
 let mv=null,mk0='',SS=28; // mv: mes que se está hojeando en el lateral, si no es el del horario
 function mini(){
@@ -251,7 +257,7 @@ function period(){mini();
  $('per').textContent=view==='d'?(innerWidth<900?`${D[cur].slice(0,3)} ${a.getDate()} de ${ME[m]}`:`${D[cur]} ${a.getDate()} de ${ME[m]} de ${y}`):view==='w'?span()+(innerWidth<600&&dt(wk).getFullYear()===dt(t).getFullYear()?'':' '+dt(plus(wk,6)).getFullYear()):view==='m'?ME[m]+' '+y:y;
  $('td').hidden=view==='d'?iso(a)===t:view==='w'?wk===mon(t):view==='m'?t.slice(0,7)===iso(a).slice(0,7):t.slice(0,4)===String(y);
  const sum=l=>l.reduce((s,b)=>s+b.dur,0);
- if(ag)$('cal').innerHTML='<div class="ag">'+D.map((n,k)=>{const f=plus(wk,k),l=onDay(f);return `<h3 class="${f===t?'hoy':''}"><button data-f="${f}">${n} ${dt(f).getDate()}<small>${l.length?du(sum(l)):'libre'}</small></button></h3>`+l.map(b=>`<button class="ai" data-i="${b.id}"><span>${hh(b.start,b.start+b.dur)}</span><b style="${st(b.c)}">${esc(b.name)}${b.n>1?`<small>${cap(rng(b.day,b.n))}</small>`:''}${b.note?NI:''}</b></button>`).join('')}).join('')+'</div>';
+ if(ag)$('cal').innerHTML='<div class="ag">'+D.map((n,k)=>{const f=plus(wk,k),l=onDay(f);return `<h3 class="${f===t?'hoy':''}"><button data-f="${f}">${n} ${dt(f).getDate()}<small>${l.length?du(sum(l)):'libre'}</small></button></h3>`+l.map(b=>`<button class="ai" data-i="${b.id}"><span>${hh(b.start,b.start+b.dur)}</span><b style="${st(b.c)}">${esc(b.name)}${b.n>1?`<small>${cap(rng(b.day,b.n))}</small>`:''}${IC(b)}</b></button>`).join('')}).join('')+'</div>';
  if(view==='m'){const p=iso(new Date(y,m,1)),i=mon(p),n=Math.ceil((wd(p)+new Date(y,m+1,0).getDate())/7)*7;let h=D.map(d=>`<span>${d.slice(0,3)}</span>`).join('');
   for(let k=0;k<n;k++){const f=plus(i,k),l=onDay(f),e=dt(f),q=l.length>4?3:4;h+=`<button class="mc ${e.getMonth()===m?'':'fu'}" data-f="${f}" aria-label="${D[k%7]} ${e.getDate()} de ${ME[e.getMonth()]}, ${l.length===1?'1 bloque':l.length+' bloques'}. Ver día"><span class="nu ${f===t?'hoy':''}">${e.getDate()}</span>${l.slice(0,q).map(b=>`<span class="ch" style="${st(b.c)}">${esc(b.name)}</span>`).join('')}${l.length>q?`<small>+${l.length-q}</small>`:''}</button>`}
   $('cal').innerHTML=`<div class="mes">${h}</div>`}
@@ -355,7 +361,7 @@ function open(b,draft){
  edit=b?b.id:null;const v=b||{name:'',c:6+items.length%7,dur:60,prio:2,pref:'x',day:null,start:null,rep:false};
  D.forEach((n,i)=>{const f=dt(plus(wk,i));$('fy').options[i+1].textContent=`${n} ${f.getDate()} ${m3(f.getMonth())}`});$('fr').value=v.rep?1:0;
  $('dt').textContent=b?'Editar bloque':'Nuevo bloque';$('fn').value=v.name;setC(v.c);
- $('fd').value=v.dur;$('fp').value=v.prio;$('ff').value=v.pref;$('ft').value=1;$('fs').value=v.n||1;$('fo').value=v.note||'';$('fy').value=v.day??'';$('fh').value=v.start??540;$('err').textContent='';
+ $('fd').value=v.dur;$('fp').value=v.prio;$('ff').value=v.pref;$('ft').value=1;$('fs').value=v.n||1;$('fo').value=v.note||'';$('fa').value=v.av??'';$('fy').value=v.day??'';$('fh').value=v.start??540;$('err').textContent='';
  $('tl').hidden=$('del').hidden=$('dup').hidden=false;$('tl').hidden=!!b;$('del').hidden=$('dup').hidden=!b;
  if(draft)for(const k in draft)k==='c'?setC(draft.c):$(k).value=draft[k];
  hour();$('dlg').showModal();$('dlg').scrollTop=0;$(!b||innerWidth>=900?'fn':'dt').focus({preventScroll:true})}
@@ -385,9 +391,9 @@ $('f').onsubmit=e=>{e.preventDefault();const name=$('fn').value.trim();if(!name)
  const day=$('fy').value===''?null:+$('fy').value,start=day===null?null:+$('fh').value,dur=+$('fd').value,rep=$('fr').value==='1',n=+$('fs').value;
  if(day!==null&&day+n>7){$('err').textContent=day===6?'El domingo termina la semana: elige un solo día o empieza antes.':`Desde el ${D[day].toLowerCase()} caben como mucho ${7-day} días, hasta el domingo.`;return}
  if(day!==null&&!free(day,start,dur,edit,rep,n)){$('err').textContent=rep?'No cabe ahí: choca con otro bloque en alguna semana o pasa de las '+hm(T1)+'.':'No cabe ahí: choca con otro bloque o pasa de las '+hm(T1)+'.';return}
- mark();const v={name,c:getC(),dur,prio:+$('fp').value,pref:$('ff').value,day,start,n,note:$('fo').value.trim(),rep,wk:day===null||rep?null:wk};
+ mark();const v={name,c:getC(),dur,prio:+$('fp').value,pref:$('ff').value,day,start,n,note:$('fo').value.trim(),av:$('fa').value===''?null:+$('fa').value,rep,wk:day===null||rep?null:wk};
  if(edit!==null)Object.assign(items.find(b=>b.id===edit),v);else{const q=+$('ft').value;for(let i=0;i<q;i++)items.push({...v,id:nid++,...(i?{day:null,start:null,wk:null}:{})})}
- if(day!==null)cur=day;$('dlg').close();draw()};
+ if(day!==null)cur=day;$('dlg').close();draw();if(v.av!==null)pedir(day===null)};
 document.addEventListener('click',e=>{if(Date.now()<mute)return;const p=e.target.closest('.pc'),t=e.target.closest('.tab');
  if(e.target.closest('#aj'))return;if(e.target.closest('#msg,#mm,#mas'))return;if(p&&(multi||e.ctrlKey||e.metaKey||e.shiftKey)){if(!multi)choose();toggle(+p.dataset.id)}else if(p)open(items.find(b=>b.id===+p.dataset.id));else if(t){show(+t.id[1]);if(view==='w'){view='d';period()}}});
 // Arrastre: ratón al mover, táctil al mantener pulsado
@@ -435,6 +441,23 @@ $('demo').innerHTML=K.map(i=>`<span class="pc" style="${st(i)}"><b>${N[i]}</b></
 for(const [id,cl,k,on] of [['dal','dal','-daltonicos','si']]){const x=$(id);try{x.checked=localStorage.getItem(KEY+k)===on}catch{}
  const ap=()=>{document.documentElement.classList.toggle(cl,x.checked);if(id==='dal')K.forEach(i=>document.querySelector(`#fc input[value="${i}"]`).ariaLabel=x.checked?`${N[i]}, ${PT[i]}`:N[i])};ap();
  x.onchange=()=>{ap();try{localStorage.setItem(KEY+k,x.checked?on:'no')}catch{}}}
+// Recordatorios: Kairos revisa la hora cada 10 segundos mientras está abierta, también en segundo plano
+let dentro=false;
+const NT=()=>typeof Notification==='undefined'?'no':Notification.permission;
+async function notificar(t,o){if(NT()!=='granted')return false;try{const q=await navigator.serviceWorker?.getRegistration();if(q?.active){await q.showNotification(t,{icon:'iconos/icono-192.png',badge:'iconos/icono-192.png',lang:'es',...o});return true}new Notification(t,o);return true}catch{return false}}
+function tarjeta(t,x){const e=document.createElement('div');e.innerHTML=`${BE}<p><b></b><span></span></p><button>Vale</button>`;e.querySelector('b').textContent=t;e.querySelector('span').textContent=x;e.querySelector('button').onclick=()=>{e.remove();capa()};$('avs').append(e);while($('avs').children.length>3)$('avs').firstChild.remove();capa()}
+// encima también de las ventanas abiertas
+function capa(){const A=$('avs');if(!A.showPopover)return;A.popover='manual';if(A.matches(':popover-open'))A.hidePopover();(document.querySelector('dialog[open]')||document.body).append(A);if(A.children.length)A.showPopover()}
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(d.contains($('avs')))capa()}));
+function avisar(){if(!dentro)return;const f=new Date(),m=f.getHours()*60+f.getMinutes(),t=iso(f),l=onDay(t).filter(b=>b.av!=null&&m>=b.start-b.av&&m<b.start+5);if(!l.length)return;
+ let y={};try{y=JSON.parse(localStorage.getItem(KEY+'-avisados'))||{}}catch{}if(y.t!==t)y={t,k:avisar.k||[]};const k=new Set([...y.k||[],...avisar.k||[]]);
+ for(const b of l){const c=`${t}/${b.id}/${b.start}/${b.av}`;if(k.has(c))continue;k.add(c);const d=b.start-m,x=(d>0?`Empieza en ${du(d)}, a las ${hm(b.start)}`:'Empieza ahora')+(b.note?'\n'+b.note.slice(0,120):'');tarjeta(b.name,x);notificar(b.name,{body:x,tag:c})}
+ avisar.k=[...k].filter(c=>c.startsWith(t));try{localStorage.setItem(KEY+'-avisados',JSON.stringify({t,k:avisar.k}))}catch{}}
+setInterval(avisar,10000);document.addEventListener('visibilitychange',avisar);
+function estado(){const p=NT(),i=/iPhone|iPad/.test(navigator.userAgent);$('rx').textContent=p==='granted'?'Activados en este dispositivo. Avisan mientras Kairos esté abierta, también en segundo plano.':p==='default'?'Permite las notificaciones para recibir avisos aunque estés en otra ventana.':p==='denied'?'Las notificaciones están bloqueadas en tu navegador. Los avisos solo saldrán dentro de Kairos.':i?'Añade Kairos a la pantalla de inicio para recibir notificaciones. Mientras tanto, los avisos salen dentro de Kairos.':'Aquí los avisos solo salen dentro de Kairos.';$('rb').hidden=p==='denied';$('rb').textContent=p==='default'?'Activar':'Probar'}
+async function permiso(){try{return await Notification.requestPermission()}catch{return NT()}}
+async function pedir(suelto){if(NT()==='default')await permiso();estado();say(suelto?'Avisará cuando coloques el bloque en el horario':NT()==='granted'?'Recordatorio guardado. Avisa mientras Kairos esté abierta':'Recordatorio guardado. El aviso saldrá dentro de Kairos');avisar()}
+$('rb').onclick=async()=>{if(NT()==='default'){await permiso();estado();if(NT()!=='granted')return}tarjeta('Así se verá tu aviso','Empieza en 10 min');notificar('Kairos',{body:'Así se verá tu aviso',tag:'prueba'})};
 // Apariencia: en automático, clara de 7:00 a 19:00 y oscura el resto, según el reloj del dispositivo
 const DIA=[7,19];function tema(){const t=$('tema').value,h=new Date().getHours(),c=t==='c'||(t==='a'&&h>=DIA[0]&&h<DIA[1]);document.documentElement.classList.toggle('claro',c);document.querySelector('meta[name=theme-color]')?.setAttribute('content',c?'#f1f2f3':'#1c1e21');$('tn').textContent=t==='a'?`Clara de día (de ${hm(DIA[0]*60)} a ${hm(DIA[1]*60)}) y oscura de noche.`:'Siempre '+(c?'clara.':'oscura.')}
 try{const t=localStorage.getItem(KEY+'-tema');if(t==='c'||t==='o')$('tema').value=t}catch{}tema();setInterval(tema,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tema()});
@@ -504,14 +527,14 @@ const guardar=async(ext,data,no)=>{$('eg').disabled=$('ep').disabled=true;const 
  catch(e){t=e?.code==='declined'?`No se guardó ${no}. Puedes intentarlo otra vez.`:e?.code==='rate_limited'?'Espera un momento y vuelve a intentarlo.':ext==='pdf'?'Aquí no se pudo guardar el PDF. Prueba con la imagen.':HOLD}exui(t)};
 $('eg').onclick=()=>guardar('png',blob,'la imagen');$('ep').onclick=()=>guardar('pdf',hoja,'el PDF');
 $('un2').onclick=()=>$('undo').click();$('ex2').onclick=()=>$('exp').click();
-$('cfg').onclick=()=>$('aj').showModal();$('ok').onclick=()=>$('aj').close();
+$('cfg').onclick=()=>{estado();$('aj').showModal()};$('ok').onclick=()=>$('aj').close();
 // Pantalla de inicio de sesión, solo visual: «Entrar» abre la app con cualquier dato; no se lee, guarda ni envía nada
-const rest=[...document.body.children].filter(e=>e.id!=='login'&&e.tagName!=='SCRIPT'),enter=()=>{$('lf').reset();$('lm').textContent='';$('login').hidden=true;ahora();rest.forEach(e=>e.inert=false)};rest.forEach(e=>e.inert=true);
+const rest=[...document.body.children].filter(e=>e.id!=='login'&&e.tagName!=='SCRIPT'),enter=()=>{$('lf').reset();$('lm').textContent='';$('login').hidden=true;dentro=true;ahora();setTimeout(avisar,300);rest.forEach(e=>e.inert=false)};rest.forEach(e=>e.inert=true);
 let reg=false;const alta=v=>{reg=v;$('ls').hidden=$('lc').hidden=!v;$('lo').hidden=v;$('lg').textContent=v?'Crear cuenta':'Entrar';$('lr').textContent=v?'Ya tengo cuenta':'Registrarse';$('lm').textContent='';$('lp').value='';$('login').scrollTop=0};
 $('lr').onclick=()=>{alta(!reg);if(innerWidth>=900)$('lu').focus()};
 $('lf').onsubmit=e=>{e.preventDefault();if(!reg)return enter();$('lm').textContent='Todavía no se pueden crear cuentas. Pulsa «Ya tengo cuenta» para volver y entrar.'};$('lv').onclick=()=>{const v=$('lp').type==='password';$('lp').type=v?'text':'password';$('lv').textContent=v?'Ocultar':'Mostrar';$('lv').ariaLabel=v?'Ocultar contraseña':'Mostrar contraseña';$('lv').setAttribute('aria-pressed',v)};$('lo').onclick=()=>$('lm').textContent='Todavía no se puede recuperar la contraseña. Estará disponible cuando el inicio de sesión funcione.';if(innerWidth>=900)$('lu').focus();
 const hot=window.claude?.hot;
-hot?.snapshot(()=>({items,past,cur,wk,view,form:$('dlg').open?{edit,v:{fn:$('fn').value,c:getC(),...Object.fromEntries(['fd','fp','ff','fr','ft','fy','fh','fs','fo'].map(k=>[k,$(k).value]))}}:null}));
+hot?.snapshot(()=>({items,past,cur,wk,view,form:$('dlg').open?{edit,v:{fn:$('fn').value,c:getC(),...Object.fromEntries(['fd','fp','ff','fr','ft','fy','fh','fs','fo','fa'].map(k=>[k,$(k).value]))}}:null}));
 function start(d={}){if(d?.items)enter();let s=d?.items;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
  let ant=d?.past||[];
  // Vaciado único: la primera vez que se abre esta versión se quitan todos los bloques; queda una copia y se puede deshacer
