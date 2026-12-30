@@ -1,9 +1,10 @@
 # Kairos
 
-Planificador semanal por piezas: las actividades son bloques que se arrastran, se estiran en horas y en días, y se acomodan solas según su prioridad.
+Planificador semanal por bloques: las actividades son bloques que se arrastran, se estiran en horas y en días, y se acomodan solos según su prioridad.
 
 - Vistas de día, semana, mes y año
-- Selección de varias piezas, deshacer y exportación a imagen
+- Selección de varios bloques, deshacer y exportación a imagen
+- Flecha que señala la hora actual en el horario
 - Modo claro, modo para daltónicos y hora de 12 o 24 horas
 - Funciona sin conexión y se puede instalar en el móvil desde el navegador
 
