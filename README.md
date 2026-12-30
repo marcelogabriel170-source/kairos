@@ -1,6 +1,6 @@
 # Kairos
 
-Planificador semanal por bloques: las actividades son bloques que se arrastran, se estiran en horas y en días, y se acomodan solos según su prioridad.
+Planificador semanal por bloques: las actividades son bloques que se arrastran y se estiran en horas y en días.
 
 - Vistas de día, semana, mes y año
 - Selección de varios bloques, deshacer y exportación a imagen

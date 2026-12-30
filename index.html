@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <title>Kairos</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Kairos: organiza tu semana con bloques que se arrastran, se estiran y se acomodan solos.">
+<meta name="description" content="Kairos: organiza tu semana con bloques que se arrastran y se estiran.">
 <meta name="theme-color" content="#1c1e21"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="iconos/icono-192.png"><link rel="apple-touch-icon" href="iconos/apple-180.png">
 <link rel="preload" href="fuentes/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(fuentes/geist-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA}@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(fuentes/geist-latin-wght-normal.woff2) format('woff2')}</style>
@@ -57,7 +57,7 @@ aside p{margin:0;font-size:14px}
 #nav{flex:1;display:flex;align-items:center;gap:4px;margin-left:14px}#nav h2{font-size:19px;padding-inline:6px 8px;line-height:1.15}#nav h2::first-letter{text-transform:uppercase}
 #nav button,#seg button{padding:6px 12px;font-weight:600}header .ar{width:44px;flex:none;padding:0;display:grid;place-items:center}header button:hover:not([aria-pressed=true]){background:var(--up)}#td{border:1px solid var(--edge)}
 #mm{top:62px;right:10px}#mm button:disabled{opacity:.45;cursor:default}#ah{display:flex;align-items:center;gap:8px}#ah h2{margin-right:auto}#fold{display:none}
-#af{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px}#msg button{min-height:32px;flex:none;margin:-6px -8px -6px 6px;padding:4px 10px;background:var(--ink);color:var(--bg);border-radius:8px}
+#msg button{min-height:32px;flex:none;margin:-6px -8px -6px 6px;padding:4px 10px;background:var(--ink);color:var(--bg);border-radius:8px}
 .nx{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:600 15px Geist,sans-serif;background:var(--t);color:var(--c);border-radius:7px;padding:3px 8px}
 #seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px}#seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tab.hoy{color:var(--foc)}.tab.hoy small{color:inherit}
@@ -99,12 +99,12 @@ fieldset label{height:44px;display:grid;place-items:center}fieldset input{appear
 @media(max-width:899px){
 
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header{padding:8px 10px!important}#nav{margin-left:0}#nav h2{margin-right:auto;font-size:18px}
-#fold{display:grid;place-items:center;width:36px;padding:0}#fold[aria-expanded=false] svg{transform:rotate(180deg)}aside.pl #tray{display:none}#af{border:0;padding:0;order:-1;display:contents}#auto{order:0}
+#fold{display:grid;place-items:center;width:36px;padding:0}#fold[aria-expanded=false] svg{transform:rotate(180deg)}aside.pl #tray{display:none}
 body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
 header{padding:12px 16px}aside{order:3;padding:10px 16px 12px;gap:6px}aside p{display:none}
 #tray{flex-direction:row;overflow:auto hidden;padding:8px 4px 12px;min-height:76px}#tray .pc{width:154px}
 .day .pc{font-size:14px;padding-inline:8px 4px}.day .pc:not(.sh) small{font-size:13px}
-#auto:disabled{display:none}}
+}
 @media(min-width:600px) and (max-width:899px){.day .hr small{display:none}:root.dal .day .pc{padding:4px 4px 4px 12px!important;font-size:13px;letter-spacing:-.02em}}
 @media(max-width:599px){
 header{flex-wrap:wrap;gap:6px!important}#nav{flex:1 1 0;gap:0}#nav h2{font-size:17px;padding-left:4px}#seg{order:9;width:100%}#seg button{flex:1;min-height:40px;padding:4px 6px}#cal{padding:0 8px 12px}.mes{grid-auto-rows:minmax(72px,1fr)}.mes>span{padding:8px 0 4px;text-align:center}.mc{padding:4px;gap:2px;align-items:center}.mc .ch{width:80%;height:6px;padding:0!important;font-size:0;background:var(--c)!important;flex:none}.mc small{padding:0;font-size:13px}.an{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.an>button{padding:8px}.dd{gap:1px}.dd span{line-height:21px}
@@ -137,8 +137,7 @@ header{flex-wrap:wrap;gap:6px!important}#nav{flex:1 1 0;gap:0}#nav h2{font-size:
 <button id="mas" class="ar" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false"><svg width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="11" cy="18" r="2"/></svg></button></header>
 <div id="mm" class="mn" role="menu" aria-label="Más opciones" hidden><button role="menuitem" id="undo">Deshacer</button><button role="menuitem" class="sw" id="sel">Seleccionar varios bloques</button><button role="menuitem" class="sw" id="exp">Exportar como imagen</button><button role="menuitem" id="cfg">Ajustes</button><button role="menuitem" class="sw x" id="clear">Vaciar esta semana</button></div>
 <aside><div id="ah"><button id="fold" aria-expanded="true" aria-controls="tray"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button><h2 id="count"></h2><button class="main" id="add">Nuevo bloque</button></div>
-<div id="tray" aria-label="Bloques sin colocar"></div>
-<div id="af"><button class="soft" id="auto">Acomodar bloques</button><p>Coloca los bloques sueltos por prioridad, en tu franja preferida y repartidos entre los días.</p></div></aside>
+<div id="tray" aria-label="Bloques sin colocar"></div></aside>
 <main id="board" aria-label="Horario semanal"><span class="corner"></span><div id="tabs"></div><div class="hours" id="hours"></div></main>
 <section id="cal" hidden></section>
 <div id="cm" class="mn" role="menu" aria-label="Color para los bloques seleccionados" hidden></div>
@@ -208,7 +207,7 @@ function draw(){
  D.forEach((n,d)=>{const l=items.filter(b=>cov(b,d)&&inWk(b)).sort((a,b)=>b.start-a.start),f=plus(wk,d);$('f'+d).textContent=dt(f).getDate();$('t'+d).classList.toggle('hoy',f===hoy());$('t'+d).ariaLabel=`${n} ${dt(f).getDate()} de ${ME[dt(f).getMonth()]}`;
   $('d'+d).innerHTML=l.map(b=>pc(b,`top:calc(var(--s)*${(b.start-T0)/30} + 1px);height:calc(var(--s)*${b.dur/30} - 3px)`,1,d!==b.day)).join('');
   $('n'+d).textContent=l.length?du(l.reduce((s,b)=>s+b.dur,0)):'libre'});
- $('undo').disabled=!past.length;$('auto').disabled=!t.length;show(cur);period();if(sel!==null)pick(sel);save()}
+ $('undo').disabled=!past.length;show(cur);period();if(sel!==null)pick(sel);save()}
 const gk=b=>JSON.stringify([b.name,b.c,b.dur,b.prio,b.pref,b.rep,b.n]);
 function period(){
  if(multi&&(view==='m'||view==='y'))multi=null;
@@ -271,9 +270,6 @@ function place(b){
  for(let d=0;d+b.n<=7;d++){const day=items.filter(x=>x.day!==null&&x.day<d+b.n&&d<x.day+x.n&&inWk(x)),load=day.reduce((s,x)=>s+x.dur,0)/b.n,same=day.some(x=>x.name===b.name);
   for(let s=T0;s+b.dur<=T1;s+=30)if(free(d,s,b.dur,b.id,b.rep,b.n)){const v=(s<lo||s+b.dur>hi?5000:0)+(same?2000:0)+load+(s<480?300:0)+s/100;if(v<bs){bs=v;best=[d,s]}}}
  if(best)put(b,...best);return !!best}
-function auto(){
- mark();let ok=0,no=0;for(const b of items.filter(b=>b.day===null).sort((a,b)=>b.prio-a.prio||b.dur-a.dur))place(b)?ok++:no++;
- draw();say(`${ok===1?'1 bloque colocado':ok+' bloques colocados'}${no?`, ${no} sin hueco`:' sin choques'}`)}
 // Menú de un bloque: 1,5 segundos pulsado sin moverlo, clic derecho o tecla de menú
 let held=null,back=null;
 function shut(f){if($('mn').hidden)return;$('mn').hidden=true;if(f&&back!==null)elOf(back)?.focus()}
@@ -345,7 +341,7 @@ document.addEventListener('pointerdown',e=>{if(!$('mm').hidden&&!e.target.closes
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!document.querySelector('dialog[open]')&&!drag){e.preventDefault();$('undo').click()}});
 const fold=v=>{document.querySelector('aside').classList.toggle('pl',v);$('fold').setAttribute('aria-expanded',!v);$('fold').setAttribute('aria-label',v?'Mostrar bloques sueltos':'Ocultar bloques sueltos');try{localStorage.setItem(KEY+'-plegada',v?'si':'no')}catch{}};
 let pl=false;try{pl=localStorage.getItem(KEY+'-plegada')==='si'}catch{}fold(pl);$('fold').onclick=()=>fold(!document.querySelector('aside').classList.contains('pl'));
-$('fy').onchange=hour;$('add').onclick=()=>open();$('auto').onclick=auto;$('no').onclick=()=>$('dlg').close();
+$('fy').onchange=hour;$('add').onclick=()=>open();$('no').onclick=()=>$('dlg').close();
 $('undo').onclick=()=>{if(!past.length)return;tmk=0;items=fix(JSON.parse(past.pop()));draw();say('Cambio deshecho')};
 $('clear').onclick=()=>{mark();const l=items.filter(b=>inWk(b)),x=l.some(b=>b.rep);l.forEach(b=>put(b,null,null));draw();say('Semana vacía. Los bloques están en la bandeja'+(x?', también los que se repetían':''))};
 $('del').onclick=()=>{mark();items=items.filter(b=>b.id!==edit);$('dlg').close();draw();say('Bloque eliminado')};
