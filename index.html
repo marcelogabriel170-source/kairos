@@ -176,9 +176,8 @@ aside #tray,aside.pl #tray{display:grid;grid-template-columns:1fr 1fr;gap:8px;ov
 @media(max-width:379px){body:not(.vd) .day .pc{font-size:9.5px;letter-spacing:-.045em}#nav #per{font-size:24px}#nav .ar{padding-inline:0}}
 @media(max-width:340px){#nav #per{font-size:21px}#f fieldset div{gap:0}#f fieldset input[type=radio]{width:32px;height:32px}}
 @media(max-width:599px){body:not(.vd) #ghost{overflow:hidden;padding:3px 2px;font-size:11px}body:not(.vd) #ghost small{display:none}}
-#tv{position:fixed;inset:0;z-index:150;background:var(--up);display:grid;place-items:center;overflow:hidden}#tm{width:410px;border:10px solid #000;border-radius:48px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 20px 50px #0005}#tm i{flex:none;height:28px;display:grid;place-items:center}#tm i::before{content:"";width:84px;height:16px;border-radius:8px;background:#000}#tm iframe{flex:1;min-height:0;width:100%;border:0;display:block}#tx{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:8px;background:var(--pan);color:var(--ink);z-index:1}
-@media(max-width:999px){#tx{width:44px;padding:0;justify-content:center}#tx span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-:root:not(.claro) #tm{border-color:#050506;outline:1px solid var(--edge)}:root:not(.claro) #tm i::before{background:#2a2d31}
+#tv{position:fixed;inset:0;z-index:150;background:#000;overflow:clip}#tm{position:absolute;top:0;left:50%;margin-left:-195px;transform-origin:50% 0;width:390px;background:var(--bg)}#tm iframe{width:100%;height:100%;border:0;display:block}#tx{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:8px;background:#1c1e21;color:#f1f2f3;border-color:#4a4e54;z-index:1}
+@media(max-width:999px){#tx{width:44px;padding:0;justify-content:center;right:8px}#tx span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style></head><body>
 <section id="login" aria-labelledby="lt"><div><div class="lo"><svg viewBox="30 30 48 48" width="64" height="64" aria-hidden="true"><path fill="#2F6FC0" d="M35,31h6a4,4 0 0 1 4,4v20a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-20a4,4 0 0 1 4,-4z"/><path fill="#F0CC45" d="M35,62h6a4,4 0 0 1 4,4v7a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-7a4,4 0 0 1 4,-4z"/><path fill="#45A05C" d="M51,31h6a4,4 0 0 1 4,4v7a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-7a4,4 0 0 1 4,-4z"/><path fill="#8A4DB5" d="M51,49h6a4,4 0 0 1 4,4v20a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-20a4,4 0 0 1 4,-4z"/><path fill="#E5852F" d="M67,31h6a4,4 0 0 1 4,4v14a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-14a4,4 0 0 1 4,-4z"/><path fill="#BF3B3B" d="M67,56h6a4,4 0 0 1 4,4v13a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-13a4,4 0 0 1 4,-4z"/></svg><h2 id="lt">Kairos</h2></div>
 <form id="lf" novalidate><h3 id="ls" hidden>Crea tu cuenta</h3><label>Usuario<input id="lu" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60"></label>
@@ -207,7 +206,7 @@ aside #tray,aside.pl #tray{display:grid;grid-template-columns:1fr 1fr;gap:8px;ov
 <dialog id="aj" aria-labelledby="at"><h2 id="at">Ajustes</h2>
 <div class="op"><label for="tema">Apariencia<small id="tn"></small></label><select id="tema"><option value="a">Automática</option><option value="c">Clara</option><option value="o">Oscura</option></select></div>
 <div class="op"><label for="dal">Modo para daltónicos<small>Colores que se distinguen mejor y un patrón distinto en cada color.</small></label><input type="checkbox" id="dal"></div>
-<div class="op" id="tf"><label for="tfo">Ver como en un teléfono<small>Muestra Kairos con el diseño del móvil, dentro de un marco.</small></label><input type="checkbox" id="tfo"></div>
+<div class="op" id="tf"><label for="tfo">Ver como en un teléfono<small>Recorta los costados y muestra Kairos con la forma y el diseño de un móvil.</small></label><input type="checkbox" id="tfo"></div>
 <div class="op" id="ro"><div><b>Recordatorios</b><small id="rx"></small></div><button class="ln" id="rb"></button></div>
 <div class="op"><label for="h12">Hora en formato de 12 horas<small>Muestra 1 pm en lugar de 13:00.</small></label><input type="checkbox" id="h12"></div>
 <div id="demo"></div><p style="margin:0 0 18px;font-size:14px;color:var(--mut)">Consejo: mantén un bloque del horario pulsado 1,5 segundos. Si sueltas, queda abierto su menú; si mueves sin soltar, se estira: arriba o abajo cambia la hora, y a los lados lo alarga a los días siguientes. Para elegir varios, usa «Seleccionar varios» en ese menú; en el ordenador también puedes rodearlos con el ratón o pulsar Ctrl y hacer clic.</p><div class="act"><button class="main" id="ok">Listo</button></div></dialog>
@@ -592,12 +591,13 @@ const rest=[...document.body.children].filter(e=>e.id!=='login'&&e.tagName!=='SC
 const telPref=v=>{try{localStorage.setItem(KEY+'-telefono',v?'si':'no')}catch{}};
 function marco(){if(tv||KT)return;if(multi)leave();shut();document.querySelectorAll('dialog[open]').forEach(d=>d.close());
  const T={items,past,cur,wk,view:view==='y'?'d':view,dl:dl!==null,av:avisar.k||[],tema:$('tema').value,dal:$('dal').checked,h12};
- tv=document.createElement('div');tv.id='tv';tv.innerHTML='<button id="tx" class="ln"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg><span>Salir de la vista de teléfono</span></button><div id="tm"><i></i><iframe title="Kairos en un teléfono"></iframe></div>';
+ tv=document.createElement('div');tv.id='tv';tv.innerHTML='<button id="tx" class="ln"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg><span>Salir de la vista de teléfono</span></button><div id="tm"><iframe title="Kairos en un teléfono"></iframe></div>';
  document.body.append(tv);rest.forEach(e=>e.inert=true);$('tx').onclick=()=>{telPref(false);sinMarco()};medir();
  const f=tv.querySelector('iframe');f.onload=()=>f.focus();
  f.srcdoc='<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Kairos</title><meta name="viewport" content="width=device-width,initial-scale=1">'+KH+'</head><body><script>window.KT='+JSON.stringify(T).replace(/</g,'\\u003c')+'<\/script>'+KB+'</body></html>';
  const yo=tv;setTimeout(()=>{if(tv===yo&&!yo.listo){telPref(false);sinMarco();say('Aquí no se puede abrir la vista de teléfono')}},6000)}
-function medir(){if(!tv)return;const a=innerHeight-32,h=Math.max(700,Math.min(880,a)),m=$('tm');m.style.height=h+'px';m.style.transform=`scale(${Math.min(1,a/h)})`}
+// pantalla de 390 × 844, la proporción de un móvil, ampliada o reducida hasta llenar el alto
+function medir(){if(!tv)return;const k=Math.min(innerHeight/844,(innerWidth-120)/390),m=$('tm');m.style.height=innerHeight/k+'px';m.style.transform=`scale(${k})`}
 function sinMarco(){if(!tv)return;tv.remove();tv=null;rest.forEach(e=>e.inert=false);size();draw();if(view==='w'||view==='d')verAhora();$('mas').offsetParent&&$('mas').focus({preventScroll:true})}
 addEventListener('resize',()=>{if(tv&&innerWidth<600)sinMarco();else medir()});
 addEventListener('keydown',e=>{if(tv&&!['Tab','Enter',' '].includes(e.key))e.stopImmediatePropagation()},true);
