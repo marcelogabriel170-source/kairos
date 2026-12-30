@@ -87,7 +87,7 @@ label,legend{font-size:14px;font-weight:600}label input:not([type=radio]),select
 label textarea{display:block;width:100%;min-height:84px;margin-top:4px;border:1px solid #6d7278;border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:400 16px/1.4 Geist,system-ui,sans-serif;resize:vertical}::placeholder{color:var(--mut);opacity:1}
 .op{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}.op label{font-size:16px;cursor:pointer}.op small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
 .op input{appearance:none;flex:none;width:52px;height:30px;margin:7px 0;border-radius:15px;background:#767b81;cursor:pointer;position:relative}.op input::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff}.op input:checked{background:var(--foc)}.op input:checked::after{left:26px;background:var(--bg)}
-#ex{width:min(860px,calc(100vw - 24px))}#ei{display:block;width:100%;max-height:60dvh;object-fit:contain;margin:14px 0 10px}#es{margin:0 0 14px;font-size:15px;color:var(--mut)}.act button:disabled{opacity:.5}
+#ex #eg{margin-left:auto}#ex .main{margin-left:0}#ex{width:min(860px,calc(100vw - 24px))}#ei{display:block;width:100%;max-height:56dvh;object-fit:contain;margin:14px 0 10px}#es{margin:0 0 14px;font-size:15px;color:var(--mut)}.act button:disabled{opacity:.5}
 #demo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 0}#demo .pc{cursor:default;padding-block:9px}
 fieldset{border:0;padding:0;margin:0}fieldset div{display:grid;grid-template-columns:repeat(7,minmax(0,44px));gap:2px}#own{display:flex;align-items:center;gap:10px;margin-top:8px;position:relative}#own label{display:block;width:auto;height:auto;font-size:16px;font-weight:400;cursor:pointer}
 #own #cx{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}#own #fx{width:76px;height:44px;padding:0;border:1px solid #6d7278;border-radius:10px;background:none;overflow:hidden}#fx::-webkit-color-swatch-wrapper{padding:0}#fx::-webkit-color-swatch{border:0}#cx:checked~#fx{outline:3px solid var(--ink);outline-offset:2px}#own #cx:focus-visible~#fx{outline:3px solid var(--foc)}
@@ -108,7 +108,7 @@ header{padding:12px 16px}aside{order:3;padding:10px 16px 12px;gap:6px}aside p{di
 .day .pc{font-size:14px;padding-inline:8px 4px}.day .pc:not(.sh) small{font-size:13px}
 }
 @media(min-width:600px) and (max-width:899px){.day .hr small{display:none}:root.dal .day .pc{padding:4px 4px 4px 12px!important;font-size:13px;letter-spacing:-.02em}}
-@media(max-width:599px){#f .act button{flex:1 1 0;padding-inline:2px;font-size:14px}}
+@media(max-width:599px){#ex .act button{flex:1 1 40%;padding-inline:6px}#ex #ec{order:3;flex-basis:100%}#f .act button{flex:1 1 0;padding-inline:2px;font-size:14px}}
 @media(max-width:599px){
 header{flex-wrap:wrap;gap:6px!important}#nav{flex:1 1 0;gap:0}#nav h2{font-size:17px;padding-left:4px}#seg{order:9;width:100%}#seg button{flex:1;min-height:40px;padding:4px 6px}#cal{padding:0 8px 12px}.mes{grid-auto-rows:minmax(72px,1fr)}.mes>span{padding:8px 0 4px;text-align:center}.mc{padding:4px;gap:2px;align-items:center}.mc .ch{width:80%;height:6px;padding:0!important;font-size:0;background:var(--c)!important;flex:none}.mc small{padding:0;font-size:13px}.an{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.an>button{padding:8px}.dd{gap:1px}.dd span{line-height:21px}
 }
@@ -158,8 +158,8 @@ aside{padding:14px 16px 0;gap:0}#ah{display:contents}#add{order:1;width:100%;mar
 <header><h1>Kairos</h1><nav id="nav" aria-label="Periodo"><button class="ar" id="pv" aria-label="Anterior"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><button class="ar" id="nx" aria-label="Siguiente"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button><h2 id="per" aria-live="polite"></h2><button id="td">Hoy</button></nav>
 <div id="seg" role="group" aria-label="Vista"><button data-v="d">Día</button><button data-v="w">Semana</button><button data-v="m">Mes</button><button data-v="y">Año</button></div>
 <div id="sb" role="toolbar" aria-label="Bloques seleccionados"><button id="s0" aria-label="Terminar selección"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><strong id="sn" aria-live="polite"></strong><button id="sc" title="Color" aria-label="Color"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c3 3.600 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5.400 5-9z"/></svg><span>Color</span></button><button id="sd" title="Duplicar" aria-label="Duplicar"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 4V3H5a2 2 0 0 0-2 2v8h1"/></svg><span>Duplicar</span></button><button id="sq" title="Quitar del horario" aria-label="Quitar del horario"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v8M6.500 8l3.500 3.500L13.500 8M3 12v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg><span>Quitar del horario</span></button><button id="sx" title="Eliminar" aria-label="Eliminar"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h14M8 5V3h4v2M5 5l1 12h8l1-12"/></svg><span>Eliminar</span></button></div>
-<div id="pcb"><button id="un2" title="Deshacer (Ctrl+Z)"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5L3 9l4 4M3 9h9a4.500 4.500 0 0 1 0 9H9"/></svg><span>Deshacer</span></button><button id="re2" class="sw" title="Resumen semanal"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V9M10 16V4M16 16v-5"/></svg><span>Resumen</span></button><button id="ex2" class="sw" title="Exportar como imagen"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13V3M6.500 6L10 2.500 13.500 6M3 12v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg><span>Exportar</span></button></div><button id="mas" class="ar" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false"><svg width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="11" cy="18" r="2"/></svg></button></header>
-<div id="mm" class="mn" role="menu" aria-label="Más opciones" hidden><button role="menuitem" id="undo">Deshacer</button><button role="menuitem" class="sw" id="sel">Seleccionar varios bloques</button><button role="menuitem" class="sw" id="res">Resumen semanal</button><button role="menuitem" class="sw" id="exp">Exportar como imagen</button><button role="menuitem" id="cfg">Ajustes</button><button role="menuitem" class="sw x" id="clear">Vaciar esta semana</button></div>
+<div id="pcb"><button id="un2" title="Deshacer (Ctrl+Z)"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5L3 9l4 4M3 9h9a4.500 4.500 0 0 1 0 9H9"/></svg><span>Deshacer</span></button><button id="re2" class="sw" title="Resumen semanal"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V9M10 16V4M16 16v-5"/></svg><span>Resumen</span></button><button id="ex2" class="sw" title="Exportar horario"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13V3M6.500 6L10 2.500 13.500 6M3 12v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg><span>Exportar</span></button></div><button id="mas" class="ar" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false"><svg width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="11" cy="18" r="2"/></svg></button></header>
+<div id="mm" class="mn" role="menu" aria-label="Más opciones" hidden><button role="menuitem" id="undo">Deshacer</button><button role="menuitem" class="sw" id="sel">Seleccionar varios bloques</button><button role="menuitem" class="sw" id="res">Resumen semanal</button><button role="menuitem" class="sw" id="exp">Exportar horario</button><button role="menuitem" id="cfg">Ajustes</button><button role="menuitem" class="sw x" id="clear">Vaciar esta semana</button></div>
 <aside><div id="ah"><button id="fold" aria-expanded="true" aria-controls="tray"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button><h2 id="count"></h2><button class="main" id="add">Nuevo bloque</button></div>
 <section id="mc" aria-label="Calendario del mes"></section>
 <div id="tray" aria-label="Bloques sin colocar"></div></aside>
@@ -178,7 +178,7 @@ aside{padding:14px 16px 0;gap:0}#ah{display:contents}#add{order:1;width:100%;mar
 <p id="rt"></p><ul id="rl"></ul><p id="rs"></p></dialog>
 <dialog id="ex" aria-labelledby="et"><h2 id="et">Exportar horario</h2>
 <img id="ei" alt="Vista previa de tu horario semanal"><p id="es" role="status"></p>
-<div class="act"><button class="ln" id="ec">Cerrar</button><button class="main" id="eg">Guardar imagen</button></div></dialog>
+<div class="act"><button class="ln" id="ec">Cerrar</button><button class="ln" id="eg">Guardar imagen</button><button class="main" id="ep">Guardar PDF</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt" tabindex="-1"></h2><button type="button" id="cz" class="cz" aria-label="Cerrar" title="Cerrar"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
 <form id="f"><div class="fa"><label class="w">Actividad<input id="fn" maxlength="40" autocomplete="off" required></label>
 <fieldset class="w"><legend>Color</legend><section id="fc"></section></fieldset>
@@ -457,7 +457,7 @@ const PD={ // mismos patrones del modo para daltónicos, en una franja de 9 px
  11:(g,h)=>{g.lineWidth=1.3;for(let y=5.5;y<h;y+=11){g.beginPath();g.arc(4.5,y,3,0,7);g.stroke()}},
  12:(g,h)=>{g.fillRect(4,0,2,h);for(let y=0;y<h;y+=10)g.fillRect(0,y,9,2)},
  x:(g,h)=>{for(let y=4;y<h;y+=8){g.beginPath();g.arc(4.5,y,2.5,0,7);g.fill()}}};
-function image(){
+function image(tipo='image/png'){
  const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim(),dal=$('dal').checked,l=items.filter(b=>inWk(b)),F='Geist,system-ui,sans-serif';
  let a=Math.floor(Math.min(540,...l.map(b=>b.start))/60)*60,z=Math.ceil(Math.max(1080,...l.map(b=>b.start+b.dur))/60)*60;
  const W=1600,M=40,L=70,H=36,top=168,cw=(W-2*M-L)/7,X=d=>M+L+d*cw,Yy=m=>top+(m-a)/30*H,ht=Yy(z)+M,c=document.createElement('canvas');c.width=W*2;c.height=ht*2;
@@ -475,17 +475,31 @@ function image(){
   else{let ls=[b.name];if(b.dur>=90&&g.measureText(b.name).width>tw){const q=b.name.split(' ');let p='';while(q.length&&g.measureText(p+q[0]).width<=tw)p+=q.shift()+' ';ls=p&&q.length?[p.trim(),q.join(' ')]:ls}
    ls.forEach((s,i)=>tx(cut(s,tw),px,y+25+i*21,'600 18px',t));tx(hh(b.start,b.start+b.dur)+(b.n>1?', '+rng(b.day,b.n):''),px,y+25+ls.length*21,'400 16px',t)}
   g.restore()}
- return new Promise(ok=>c.toBlob(ok,'image/png'))}
-let blob=null,url='',dl=window.claude?.use?undefined:null;
+ return new Promise(ok=>c.toBlob(b=>ok(tipo==='image/png'?b:{b,w:c.width,h:c.height}),tipo,.95))}
+// PDF: una hoja A4 apaisada con el horario en colores claros, para imprimirlo
+async function pdf(){
+ const R=document.documentElement.classList,era=R.contains('claro');R.add('claro');let q;try{q=image('image/jpeg')}finally{R.toggle('claro',era)}
+ const{b,w,h}=await q,E=new TextEncoder(),W=841.89,H=595.28,k=Math.min((W-36)/w,(H-36)/h),n=v=>v.toFixed(2),parts=[],off=[];let len=0;
+ const add=x=>{const u=typeof x==='string'?E.encode(x):x;parts.push(u);len+=u.length},obj=(...x)=>{off.push(len);add(off.length+' 0 obj\n');x.forEach(add);add('\nendobj\n')};
+ const jpg=new Uint8Array(await b.arrayBuffer()),cm=`q ${n(w*k)} 0 0 ${n(h*k)} ${n((W-w*k)/2)} ${n((H-h*k)/2)} cm /I Do Q`,hex=t=>'<FEFF'+[...t].map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('')+'>';
+ add('%PDF-1.4\n');add(new Uint8Array([37,226,227,207,211,10]));
+ obj('<</Type/Catalog/Pages 2 0 R/Lang(es)/ViewerPreferences<</DisplayDocTitle true>>>>');obj('<</Type/Pages/Kids[3 0 R]/Count 1>>');
+ obj(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>`);
+ obj(`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>stream\n`,jpg,'\nendstream');
+ obj(`<</Length ${cm.length}>>stream\n${cm}\nendstream`);obj(`<</Title${hex(`Kairos, semana del ${span()} ${dt(plus(wk,6)).getFullYear()}`)}/Producer(Kairos)>>`);
+ const x=len;add(`xref\n0 ${off.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${off.length+1}/Root 1 0 R/Info 6 0 R>>\nstartxref\n${x}\n%%EOF\n`);
+ return new Blob(parts,{type:'application/pdf'})}
+let blob=null,hoja=null,url='',dl=window.claude?.use?undefined:null;
 const HOLD='Aquí no se puede guardar con un botón. Mantén pulsada la imagen, o haz clic derecho sobre ella, y elige guardarla.';
-function exui(t){$('eg').hidden=dl===null;$('eg').disabled=!dl||!blob;const n=items.filter(b=>b.day===null).length;
- $('es').textContent=t||(dl===null?HOLD:dl===undefined?'Preparando el guardado…':n?`Imagen PNG de la semana completa. ${n===1?'Falta 1 bloque suelto':'Faltan '+n+' bloques sueltos'} por colocar, que no aparece${n===1?'':'n'}.`:'Imagen PNG de la semana completa.')}
+function exui(t){$('eg').hidden=$('ep').hidden=dl===null;$('eg').disabled=!dl||!blob;$('ep').disabled=!dl||!hoja;const n=items.filter(b=>b.day===null).length;
+ $('es').textContent=t||(dl===null?HOLD:dl===undefined?'Preparando el guardado…':n?`La semana completa, como imagen o como PDF para imprimir en una hoja A4 con fondo blanco. ${n===1?'Falta 1 bloque suelto':'Faltan '+n+' bloques sueltos'} por colocar, que no aparece${n===1?'':'n'}.`:'La semana completa, como imagen o como PDF para imprimir en una hoja A4 con fondo blanco.')}
 if(dl===undefined)window.claude.use('downloads').then(d=>d,()=>null).then(d=>{dl=d;exui()});
-$('exp').onclick=async()=>{blob=null;exui('Creando la imagen…');$('ex').showModal();try{await document.fonts.ready;blob=await image()}catch{}
+$('exp').onclick=async()=>{blob=hoja=null;exui('Preparando tu horario…');$('ex').showModal();try{await document.fonts.ready;blob=await image();hoja=await pdf()}catch{}
  if(!blob){exui('No se pudo crear la imagen. Cierra y vuelve a intentarlo.');return}URL.revokeObjectURL(url);$('ei').src=url=URL.createObjectURL(blob);exui()};
 $('ec').onclick=()=>$('ex').close();
-$('eg').onclick=async()=>{$('eg').disabled=true;let t;try{await dl.save({filename:`kairos-${wk}.png`,data:blob});t=`Listo. Busca kairos-${wk}.png en tus descargas.`}
- catch(e){t=e?.code==='declined'?'No se guardó la imagen. Puedes intentarlo otra vez.':e?.code==='rate_limited'?'Espera un momento y vuelve a intentarlo.':HOLD}exui(t)};
+const guardar=async(ext,data,no)=>{$('eg').disabled=$('ep').disabled=true;const f=`kairos-${wk}.${ext}`;let t;try{await dl.save({filename:f,data});t=`Listo. Busca ${f} en tus descargas.`}
+ catch(e){t=e?.code==='declined'?`No se guardó ${no}. Puedes intentarlo otra vez.`:e?.code==='rate_limited'?'Espera un momento y vuelve a intentarlo.':ext==='pdf'?'Aquí no se pudo guardar el PDF. Prueba con la imagen.':HOLD}exui(t)};
+$('eg').onclick=()=>guardar('png',blob,'la imagen');$('ep').onclick=()=>guardar('pdf',hoja,'el PDF');
 $('un2').onclick=()=>$('undo').click();$('ex2').onclick=()=>$('exp').click();
 $('cfg').onclick=()=>$('aj').showModal();$('ok').onclick=()=>$('aj').close();
 // Pantalla de inicio de sesión, solo visual: «Entrar» abre la app con cualquier dato; no se lee, guarda ni envía nada
