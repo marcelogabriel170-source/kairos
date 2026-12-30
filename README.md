@@ -7,6 +7,7 @@ Planificador semanal por bloques: las actividades son bloques que se arrastran y
 - Notas en cada bloque
 - Resumen semanal con las horas de cada actividad
 - Marcar bloques como hechos, día a día
+- Cambiar o quitar un solo día de un bloque que se repite o dura varios días
 - Diseño propio para teléfonos, con barra inferior
 - Vista de teléfono desde Ajustes, para verla así en el ordenador
 - Hora de inicio y de fin del día, y alarma con sonido, en Ajustes

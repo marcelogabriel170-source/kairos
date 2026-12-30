@@ -185,6 +185,7 @@ aside #tray,aside.pl #tray{display:grid;grid-template-columns:1fr 1fr;gap:8px;ov
 .ai b .tk{position:static;display:inline-grid;vertical-align:-3px;margin-left:8px}
 #hl{display:flex;align-items:center;justify-content:space-between;gap:12px}#hl{grid-column:1/-1;margin-top:2px}#dlg #fz{padding:0;border:0;min-height:0}#hl[hidden]{display:none!important}#rt small{display:block;margin-top:4px;font-size:15px;color:var(--mut)}#rl u.pl{background:color-mix(in srgb,var(--c) 32%,var(--up));min-width:0}#rl s{display:block;height:100%;border-radius:5px;background:var(--c)}
 @media(max-width:599px){#f .l-he{order:2;border-radius:18px!important;margin-bottom:12px;border:0;padding-right:16px}body:not(.vd) .day .tk{width:14px;height:14px;bottom:3px}body:not(.vd) .day .tk svg{width:10px;height:10px}body:not(.vd) .day .sh .tk{display:none}}
+.mn{max-height:calc(100dvh - 16px);overflow:auto}#msg button+button{margin-left:8px}#f #ul:not([hidden]){order:0;grid-area:auto;grid-row:1;grid-column:1/-1}@media(min-width:600px){#f:has(#ul:not([hidden]))>:not(#ul){grid-row:auto}}#msg:has(button+button){flex-wrap:wrap}#msg button+button,#msg:has(button+button) button{margin:4px 6px 0 0}@media(max-width:599px){#f #ul:not([hidden]){border-radius:18px;border:0;margin-bottom:14px}}#f [class*=l-][hidden]{display:none!important}
 #tv{position:fixed;inset:0;z-index:150;background:#000;overflow:clip}#tm{position:absolute;top:0;left:50%;margin-left:-195px;transform-origin:50% 0;width:390px;background:var(--bg)}#tm iframe{width:100%;height:100%;border:0;display:block}#tx{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:8px;background:#1c1e21;color:#f1f2f3;border-color:#4a4e54;z-index:1}
 @media(max-width:999px){#tx{width:44px;padding:0;justify-content:center;right:8px}#tx span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style></head><body>
@@ -229,7 +230,7 @@ aside #tray,aside.pl #tray{display:grid;grid-template-columns:1fr 1fr;gap:8px;ov
 <img id="ei" alt="Vista previa de tu horario semanal"><p id="es" role="status"></p>
 <div class="act"><button class="ln" id="ec">Cerrar</button><button class="ln" id="eg">Guardar imagen</button><button class="main" id="ep">Guardar PDF</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt" tabindex="-1"></h2><button type="button" id="cz" class="cz" aria-label="Cerrar" title="Cerrar"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
-<form id="f"><div class="fa"><label class="w">Actividad<input id="fn" maxlength="40" autocomplete="off" required></label>
+<form id="f"><label id="ul" class="w l-un" hidden>Qué cambiar<select id="fu"><option value="t"></option><option value="d"></option></select></label><div class="fa"><label class="w">Actividad<input id="fn" maxlength="40" autocomplete="off" required></label>
 <fieldset class="w"><legend>Color</legend><section id="fc"></section></fieldset>
 </div><div class="fb"><label class="l-du">Duración<select id="fd"></select></label>
 <label class="l-ex">Prioridad<select id="fp"><option value="3">Alta</option><option value="2">Media</option><option value="1">Baja</option></select></label>
@@ -258,7 +259,7 @@ let T0=360,T1=1380;const NH=()=>(T1-T0)/30,rango=(a,z)=>{T0=a;T1=z;document.docu
 const N={6:'Rojo',7:'Naranja',8:'Amarillo',9:'Verde',10:'Azul',11:'Añil',12:'Violeta'},K=Object.keys(N).map(Number);
 const PT={6:'diagonales gruesas',7:'cuadrícula',8:'borde liso',9:'triángulos',10:'bloques',11:'anillos',12:'escalera'};
 const AV=[0,5,10,15,30,60]; // recordatorio: minutos antes de empezar, o null si no avisa
-const fix=a=>a.map(b=>({...b,c:typeof b.c==='string'?(/^#[0-9a-f]{6}$/i.test(b.c)?b.c:10):N[b.c]?b.c:[10,7,9,12,8,6][b.c]??10})).map(b=>{const w=typeof b.wk==='string'&&/^\d{4}-\d\d-\d\d$/.test(b.wk)?b.wk:null,rep=b.rep??true;return{...b,rep:rep||(b.day!==null&&!w),wk:rep?null:w,n:Math.max(1,Math.min(7-(b.day??0),Math.floor(b.n)||1)),note:typeof b.note==='string'?b.note.slice(0,500):'',av:AV.includes(b.av)?b.av:null,he:Array.isArray(b.he)?b.he.filter(f=>/^\d{4}-\d\d-\d\d$/.test(f)).slice(-800):[]}}); // los neutros antiguos pasan al color más cercano
+const fix=a=>a.map(b=>({...b,c:typeof b.c==='string'?(/^#[0-9a-f]{6}$/i.test(b.c)?b.c:10):N[b.c]?b.c:[10,7,9,12,8,6][b.c]??10})).map(b=>{const w=typeof b.wk==='string'&&/^\d{4}-\d\d-\d\d$/.test(b.wk)?b.wk:null,rep=b.rep??true;return{...b,rep:rep||(b.day!==null&&!w),wk:rep?null:w,n:Math.max(1,Math.min(7-(b.day??0),Math.floor(b.n)||1)),note:typeof b.note==='string'?b.note.slice(0,500):'',av:AV.includes(b.av)?b.av:null,he:Array.isArray(b.he)?b.he.filter(f=>/^\d{4}-\d\d-\d\d$/.test(f)).slice(-800):[],ex:Array.isArray(b.ex)?b.ex.filter(f=>/^\d{4}-\d\d-\d\d$/.test(f)).slice(-800):[]}}); // los neutros antiguos pasan al color más cercano
 const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 const st=c=>typeof c==='string'?`--c:${c};--t:${lum(c)>.18?'#141517':'#ffffff'};--p:var(--px)`:`--c:var(--c${c});--t:var(--t${c});--p:var(--p${c})`;
 const getC=()=>{const v=document.querySelector('#fc input:checked').value;return v==='x'?$('fx').value:+v},setC=c=>{if(typeof c==='string'){$('fx').value=c;$('cx').checked=true}else document.querySelector(`#fc input[value="${c}"]`).checked=true};
@@ -271,15 +272,20 @@ let wk=mon(hoy()),view=innerWidth<600?'d':'w'; // lunes de la semana visible y v
 const span=()=>{const a=dt(wk),b=dt(plus(wk,6));return `${a.getDate()}${a.getMonth()===b.getMonth()?'':' '+m3(a.getMonth())} al ${b.getDate()} ${m3(b.getMonth())}`};
 // un bloque con rep sale todas las semanas; sin rep, solo en la semana wk
 // n: días seguidos que ocupa, desde day y sin pasar del domingo
+// Excepciones: «ex» guarda las fechas en que un bloque de varios días o que se repite no sale
+const exc=(b,f)=>!!b.ex?.includes(f),corre=(l,k)=>k?(l||[]).map(f=>plus(f,k)):l||[],varios=b=>b.day!==null&&(b.rep||b.n>1);
 const cov=(b,d)=>b.day!==null&&b.day<=d&&d<b.day+b.n,ds=d=>D[d].slice(0,3).toLowerCase(),rng=(d,n)=>n>1?`${ds(d)} a ${ds(d+n-1)}`:'',cap=t=>t[0].toUpperCase()+t.slice(1);
-const inWk=(b,w=wk)=>b.day!==null&&(b.rep||b.wk===w),onDay=t=>{const w=mon(t),d=wd(t);return items.filter(b=>cov(b,d)&&inWk(b,w)).sort((a,b)=>a.start-b.start)};
-const put=(b,day,start)=>{b.day=day;b.start=start;b.wk=day===null||b.rep?null:wk};
+const inWk=(b,w=wk)=>b.day!==null&&(b.rep||b.wk===w),onDay=t=>{const w=mon(t),d=wd(t);return items.filter(b=>cov(b,d)&&inWk(b,w)&&!exc(b,t)).sort((a,b)=>a.start-b.start)};
+// trozos seguidos de un bloque en una semana, saltando sus excepciones
+const tramos=(b,w=wk)=>{const l=[];for(let d=b.day;d<b.day+b.n;d++){if(exc(b,plus(w,d)))continue;const u=l[l.length-1];u&&u.day+u.n===d?u.n++:l.push({...b,day:d,n:1})}return l};
+const put=(b,day,start)=>{b.ex=day===null?[]:b.day===null?b.ex||[]:corre(b.ex,day-b.day);b.day=day;b.start=start;b.wk=day===null||b.rep?null:wk};
 let items=[],past=[],nid=1,cur=0,edit=null,drag=null,mute=0,tm;
 // Bloques por defecto: nombre, color y minutos
 const BASE=[['Trabajo',10,240],['Estudios',12,90],['Ejercicio',7,60],['Leer',6,30],['Comida',8,60],['Descanso',11,30],['Tareas de casa',9,60],['Compras',7,60],['Familia y amigos',8,120],['Trámites',6,60],['Transporte',10,30],['Hobby',12,60]];
 const conBase=a=>{const y=new Set(a.map(b=>b.name.trim().toLowerCase()));let i=Math.max(0,...a.map(b=>b.id));return[...a,...BASE.filter(b=>!y.has(b[0].toLowerCase())).map(([name,c,dur])=>({id:++i,name,c,dur,prio:2,pref:'x',day:null,start:null,n:1,note:'',av:null,rep:false,wk:null}))]};
-const hit=(day,start,dur,id,rep,n=1)=>items.find(b=>!(id instanceof Set?id.has(b.id):b.id===id)&&b.day!==null&&b.day<day+n&&day<b.day+b.n&&(rep||inWk(b))&&b.start<start+dur&&start<b.start+b.dur);
-const free=(day,start,dur,id,rep=false,n=1)=>day+n<=7&&start>=T0&&start+dur<=T1&&!hit(day,start,dur,id,rep,n);
+const choca=(b,day,n,rep,q)=>{for(let d=Math.max(day,b.day);d<Math.min(day+n,b.day+b.n);d++){if(rep&&b.rep)return true;const w=b.rep?wk:b.wk,f=plus(w,d);if((rep||w===wk)&&!exc(b,f)&&!q.includes(f))return true}return false};
+const hit=(day,start,dur,id,rep,n=1,ex)=>{const yo=id instanceof Set?null:items.find(b=>b.id===id),q=ex||(yo&&yo.day!==null?corre(yo.ex,yo.n===n?day-yo.day:0):[]);return items.find(b=>!(id instanceof Set?id.has(b.id):b.id===id)&&b.day!==null&&b.start<start+dur&&start<b.start+b.dur&&choca(b,day,n,rep,q))};
+const free=(day,start,dur,id,rep=false,n=1,ex)=>day+n<=7&&start>=T0&&start+dur<=T1&&!hit(day,start,dur,id,rep,n,ex);
 const elOf=id=>[...document.querySelectorAll(`.pc[data-id="${id}"]`)].find(e=>e.offsetParent);
 let tmk=0;const say=t=>{const as=document.querySelector('aside');$('msg').style.bottom=(PH()?$('bn').offsetHeight+(view==='w'||view==='d'?20:12):innerWidth<900&&as.offsetHeight?as.offsetHeight+12:24)+'px';$('msg').textContent=t;if(Date.now()-tmk<150&&past.length){const u=document.createElement('button');u.textContent='Deshacer';u.onclick=()=>$('undo').click();$('msg').append(u)}clearTimeout(tm);tm=setTimeout(()=>$('msg').textContent='',5000)};
 const mark=()=>{tmk=Date.now();past.push(JSON.stringify(items));if(past.length>50)past.shift()};
@@ -288,11 +294,16 @@ const NI='<svg class="ni" viewBox="0 0 14 14" fill="none" stroke="currentColor" 
 const BE='<svg class="ni be" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.500a3.500 3.500 0 0 0-3.500 3.500c0 3-1.500 4-1.500 5h10c0-1-1.500-2-1.500-5A3.500 3.500 0 0 0 7 1.500zM6 12.500h2"/></svg>',IC=b=>(b.note?NI:'')+(b.av!=null?BE:''),cuando=v=>v===0?'a la hora':v===60?'1 h antes':v+' min antes'; // tiene recordatorio
 // Hecho: cada bloque guarda en «he» las fechas en que se cumplió, así cada día y cada semana va aparte
 const CK='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.500l2.800 2.800L11 4.500"/></svg>',
- hecho=(b,f)=>!!b.he?.includes(f),fechas=(b,w=wk)=>Array.from({length:b.n},(_,k)=>plus(w,b.day+k)),todo=b=>fechas(b).every(f=>hecho(b,f)),
+ hecho=(b,f)=>!!b.he?.includes(f),fechas=(b,w=wk)=>Array.from({length:b.n},(_,k)=>plus(w,b.day+k)).filter(f=>!exc(b,f)),todo=b=>fechas(b).every(f=>hecho(b,f)),
  marcas=(b,f)=>(hecho(b,f)||view==='d'?`<span class="ck ${hecho(b,f)?'on':''}" data-ck="${f}" title="${hecho(b,f)?'Quitar «hecho»':'Marcar como hecho'}">${CK}</span>`:`<span class="ck" data-ck="${f}" title="Marcar como hecho">${CK}</span>`)+fechas(b).map((g,k)=>hecho(b,g)?`<span class="tk" style="right:calc(${(b.n-1-k)*100/b.n}% + 5px)">${CK}</span>`:'').join('');
 function hacer(b,f){const v=!hecho(b,f);b.he=v?[...b.he||[],f]:b.he.filter(g=>g!==f);say(v?`«${b.name}» hecho`:`«${b.name}» ya no está hecho`)}
 // día al que se refiere un toque sobre el bloque: en la semana, la columna tocada
-const diaDe=(b,x)=>view!=='w'?plus(wk,cur):x?plus(wk,Math.max(b.day,Math.min(b.day+b.n-1,dayAt(x)))):fechas(b).includes(hoy())?hoy():plus(wk,b.day);
+const diaDe=(b,x)=>view!=='w'?plus(wk,cur):x?plus(wk,Math.max(b.day,Math.min(b.day+b.n-1,dayAt(x)))):fechas(b).includes(hoy())?hoy():fechas(b)[0]||plus(wk,b.day);
+const elDia=f=>`el ${D[wd(f)].toLowerCase()} ${dt(f).getDate()}`;
+// Un solo día: se quita esa fecha del bloque y, si hace falta, queda como bloque aparte
+function quitaDia(b,f){b.ex=[...b.ex||[],f];b.he=(b.he||[]).filter(g=>g!==f);if(!b.rep&&!fechas(b,b.wk).length)items=items.filter(i=>i!==b)}
+function separa(b,f){const c={...b,id:nid++,day:wd(f),n:1,rep:false,wk:mon(f),ex:[],he:hecho(b,f)?[f]:[]};quitaDia(b,f);items.push(c);return c}
+const atras=()=>{items=fix(JSON.parse(past.pop()));tmk=0};
 const pc=(b,pos='',n=1,sg=false,f='')=>`<button class="pc ${f?(hecho(b,f)?'fin ':'')+(todo(b)?'fint ':'')+(b.he?.length&&fechas(b).some(g=>hecho(b,g))?'fink ':''):''}${b.day!==null&&b.n>1?'wd ':''}${sg?'sg ':''}${b.day!==null&&b.dur<60?'sh':b.dur===60?'hr':''}" data-id="${b.id}" style="${st(b.c)};--n:${b.n};${pos}" aria-label="${esc(b.name)}, ${du(b.dur)}${n>1?', '+n+' bloques iguales':''}${b.rep?', se repite':''}${b.day===null?', sin colocar':', '+(b.n>1?'de '+D[b.day].toLowerCase()+' a '+D[b.day+b.n-1].toLowerCase():D[b.day])+' a las '+hm(b.start)}${b.note?'. Nota: '+esc(b.note):''}${b.av!=null?'. Avisa '+cuando(b.av):''}${f&&(view==='d'?hecho(b,f):todo(b))?'. Hecho':''}. Editar"><b>${esc(b.name)}</b>${b.day===null?`<small>${du(b.dur)}${b.n>1?` × ${b.n} días`:''}${{m:', mañana',t:', tarde',n:', noche',x:''}[b.pref]}</small>`:b.dur<60?'':`<small>${hh(b.start,b.start+b.dur)}${b.n>1?', '+rng(b.day,b.n):''}</small>`}${n>1?`<span class="nx" aria-hidden="true">×${n}</span>`:''}${b.note?(b.day!==null&&b.dur>60?`<span class="nt" style="-webkit-line-clamp:${Math.max(1,Math.floor((b.dur/30*SS-55)/18))}">${esc(b.note)}</span>`:''):''}${IC(b)}${f?marcas(b,f):''}</button>`;
 // si un bloque queda fuera del rango (por ejemplo, al deshacer), el horario se alarga para que se vea
 function cabe(){const l=items.filter(b=>b.day!==null),a=Math.min(T0,...l.map(b=>Math.floor(b.start/60)*60)),z=Math.max(T1,...l.map(b=>Math.ceil((b.start+b.dur)/60)*60));if(a!==T0||z!==T1){rango(Math.max(0,a),Math.min(1440,z));axis();size()}}
@@ -301,7 +312,7 @@ function draw(){cabe();
  const G=new Map();for(const b of t){const k=gk(b);G.has(k)?G.get(k).n++:G.set(k,{b,n:1})}
  $('tray').innerHTML=[...G.values()].map(({b,n})=>pc(b,'',n)).join('')||`<p style="display:block">${items.length?'Todo está colocado. Crea otro bloque o arrastra uno hasta aquí para sacarlo del horario.':'Aún no tienes bloques. Pulsa «Nuevo bloque» para crear el primero.'}</p>`;
  $('count').textContent=t.length===0?'Sin bloques sueltos':t.length===1?'1 bloque suelto':t.length+' bloques sueltos';
- D.forEach((n,d)=>{const l=items.filter(b=>cov(b,d)&&inWk(b)).sort((a,b)=>b.start-a.start),f=plus(wk,d);$('f'+d).textContent=dt(f).getDate();$('t'+d).classList.toggle('hoy',f===hoy());$('t'+d).ariaLabel=`${n} ${dt(f).getDate()} de ${ME[dt(f).getMonth()]}`;
+ D.forEach((n,d)=>{const f=plus(wk,d),l=onDay(f).reverse().map(b=>tramos(b).find(t=>cov(t,d)));$('f'+d).textContent=dt(f).getDate();$('t'+d).classList.toggle('hoy',f===hoy());$('t'+d).ariaLabel=`${n} ${dt(f).getDate()} de ${ME[dt(f).getMonth()]}`;
   $('d'+d).innerHTML=l.map(b=>pc(b,`top:calc(var(--s)*${(b.start-T0)/30} + 1px);height:calc(var(--s)*${b.dur/30} - 3px)`,1,d!==b.day,f)).join('');
   $('p'+d).innerHTML=l.slice(-5).reverse().map(b=>`<i style="${st(b.c)}"></i>`).join('');$('n'+d).textContent=l.length?du(l.reduce((s,b)=>s+b.dur,0)):'libre'});
  $('undo').disabled=$('un2').disabled=!past.length;show(cur);period();if(sel!==null)pick(sel);save()}
@@ -345,7 +356,7 @@ function leave(){multi=null;paint();if(enHoja())hojaB(false)}
 function toggle(id){const b=items.find(b=>b.id===id);if(!b)return;const l=b.day===null?items.filter(i=>i.day===null&&gk(i)===gk(b)):[b],x=!multi.has(id);l.forEach(i=>x?multi.add(i.id):multi.delete(i.id));paint()}
 const pz=(n,a,b)=>n===1?'1 bloque '+a:n+' bloques '+b;
 $('s0').onclick=leave;$('sel').onclick=()=>choose();
-$('sd').onclick=()=>{const l=chosen();mark();l.forEach(b=>items.push({...b,id:nid++,day:null,start:null,wk:null,he:[]}));leave();draw();say(l.length===1?'Copia en la bandeja':l.length+' copias en la bandeja')};
+$('sd').onclick=()=>{const l=chosen();mark();l.forEach(b=>items.push({...b,id:nid++,day:null,start:null,wk:null,he:[],ex:[]}));leave();draw();say(l.length===1?'Copia en la bandeja':l.length+' copias en la bandeja')};
 $('sq').onclick=()=>{const l=chosen().filter(b=>b.day!==null);mark();l.forEach(b=>put(b,null,null));leave();draw();say(pz(l.length,'vuelve','vuelven')+' a la bandeja')};
 $('sx').onclick=()=>{const l=chosen();if(!l.length)return;mark();items=items.filter(b=>!multi.has(b.id));leave();draw();say(pz(l.length,'eliminado','eliminados')+(l.some(b=>b.rep&&b.day!==null)?', también los que se repetían en otras semanas':''))};
 $('sc').onclick=()=>{const m=$('cm'),q=$('sc').getBoundingClientRect();if(!m.hidden){m.hidden=true;return}m.innerHTML=`<div class="col" style="border:0;margin:0;padding:4px 6px">${K.map(i=>`<button role="menuitem" aria-label="${N[i]}" data-c="${i}"><i style="${st(i)}"></i></button>`).join('')}</div>`;m.hidden=false;m.style.top=q.bottom+6+'px';m.style.left=Math.max(8,Math.min(q.left,innerWidth-m.offsetWidth-8))+'px';m.querySelector('button').focus({preventScroll:true})};
@@ -397,15 +408,16 @@ function shut(f){if($('mn').hidden)return;$('mn').hidden=true;if(f&&back!==null)
 let mf='';
 function menu(b,x,y){
  back=b.id;mf=b.day===null?'':diaDe(b,x);const m=$('mn'),it=(k,t,c='')=>`<button role="menuitem" data-k="${k}" class="${c}">${t}</button>`;
- m.innerHTML=`<strong>${esc(b.name)}</strong><div class="col">${K.map(i=>`<button role="menuitemradio" aria-checked="${b.c===i}" aria-label="${N[i]}" data-c="${i}"><i style="${st(i)}"></i></button>`).join('')}</div>`+(b.day!==null?it('h',(hecho(b,mf)?'Quitar «hecho»':'Marcar como hecho')+(b.n>1?`, ${D[wd(mf)].toLowerCase()}`:'')):'')+it('e','Editar')+(b.day!==null&&view!=='m'&&$('board').offsetParent?it('s','Estirar'):'')+it('d','Duplicar')+it('m','Seleccionar varios')+(b.day===null?it('p','Colocar en un hueco libre'):it('r',b.rep?'Dejar solo en esta semana':'Repetir todas las semanas')+it('q','Quitar del horario'))+it('x','Eliminar','x');
+ m.innerHTML=`<strong>${esc(b.name)}</strong><div class="col">${K.map(i=>`<button role="menuitemradio" aria-checked="${b.c===i}" aria-label="${N[i]}" data-c="${i}"><i style="${st(i)}"></i></button>`).join('')}</div>`+(b.day!==null?it('h',(hecho(b,mf)?'Quitar «hecho»':'Marcar como hecho')+(b.n>1?`, ${D[wd(mf)].toLowerCase()}`:'')):'')+it('e','Editar')+(varios(b)?it('u',`Cambiar solo ${elDia(mf)}`):'')+(b.day!==null&&view!=='m'&&$('board').offsetParent?it('s','Estirar'):'')+it('d','Duplicar')+it('m','Seleccionar varios')+(b.day===null?it('p','Colocar en un hueco libre'):it('r',b.rep?'Dejar solo en esta semana':'Repetir todas las semanas')+(varios(b)?it('z',`Quitar solo ${elDia(mf)}`):'')+it('q','Quitar del horario'))+it('x','Eliminar','x');
  m.setAttribute('aria-label','Opciones de '+b.name);m.hidden=false;const w=m.offsetWidth,h=m.offsetHeight;
  m.style.left=Math.max(8,Math.min(x,innerWidth-w-8))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+'px';m.querySelector('[data-k]').focus({preventScroll:true})}
 $('mn').onclick=e=>{const t=e.target.closest('button'),b=items.find(b=>b.id===back);if(!t||!b||Date.now()<mute)return;const k=t.dataset.k;shut();if(k==='s'){pick(b.id);return say(view==='w'?'Arrastra las barras: a los lados suma días, arriba y abajo cambia la hora':'Arrastra las barras para cambiar la hora. Para sumar días, elige Editar')}noSel();
  if(k==='m'){choose();return toggle(b.id)}
- if(k==='e')return open(b,null,0,mf);mark();
+ if(k==='e'||k==='u')return open(b,null,0,mf,k==='u');mark();
  if(t.dataset.c)b.c=+t.dataset.c;
  else if(k==='h')hacer(b,mf);
- else if(k==='d'){items.push({...b,id:nid++,day:null,start:null,wk:null,he:[]});say('Copia en la bandeja')}
+ else if(k==='z'){quitaDia(b,mf);say(`Quitado solo ${elDia(mf)}`)}
+ else if(k==='d'){items.push({...b,id:nid++,day:null,start:null,wk:null,he:[],ex:[]});say('Copia en la bandeja')}
  else if(k==='r'){if(!b.rep&&!free(b.day,b.start,b.dur,b.id,true,b.n)){past.pop();tmk=0;say('No puede repetirse: choca con otro bloque en alguna semana')}else{b.rep=!b.rep;put(b,b.day,b.start);say(b.rep?'Ahora sale todas las semanas':'Ahora sale solo en esta semana')}}
  else if(k==='q'){put(b,null,null);say('El bloque vuelve a la bandeja')}
  else if(k==='p'){if(place(b)){cur=b.day;hojaB(false);say(`Colocado el ${D[b.day].toLowerCase()} a las ${hm(b.start)}`)}else{past.pop();tmk=0;say('No hay ningún hueco libre para este bloque')}}
@@ -419,7 +431,7 @@ let sel=null,rs=null;
 function noSel(){sel=null;document.querySelectorAll('.hd').forEach(e=>e.remove());document.querySelector('.sel')?.classList.remove('sel')}
 function pick(id){noSel();const e=elOf(id);if(!e?.closest('.day'))return;sel=id;e.classList.add('sel');e.insertAdjacentHTML('beforeend','azlr'.replace(/./g,'<i class="hd $&" data-h="$&"></i>'))}
 const colOf=b=>$('d'+(view==='d'?cur:b.day)),dayAt=x=>{for(let d=0;d<7;d++)if(x<$('d'+d).getBoundingClientRect().right)return d;return 6};
-function grow(b,x,y,pid,edge){const q=colOf(b).getBoundingClientRect(),end=b.start+b.dur,o=items.filter(i=>i.id!==b.id&&i.day!==null&&i.day<b.day+b.n&&b.day<i.day+i.n&&(b.rep||inWk(i)));
+function grow(b,x,y,pid,edge){const q=colOf(b).getBoundingClientRect(),end=b.start+b.dur,o=items.filter(i=>i.id!==b.id&&i.day!==null&&choca(i,b.day,b.n,b.rep,b.ex||[]));
  rs={b,x,y,ox:x,oy:y,pid,edge,on:!!edge,p0:y-q.top,S:q.height/NH(),mv:true,lo:Math.max(T0,...o.filter(i=>i.start<end&&i.start+i.dur<=b.start).map(i=>i.start+i.dur)),hi:Math.min(T1,...o.filter(i=>i.start>=end).map(i=>i.start))};
  rs.t=setInterval(()=>{if(rs?.on&&rs.edge!=='l'&&rs.edge!=='r'&&roll(rs))stretch()},16)}
 function unSl(){document.querySelectorAll('.sl').forEach(e=>e.remove());document.querySelectorAll('.tab.rg').forEach(e=>e.classList.remove('rg'));document.body.classList.remove('es')}
@@ -429,7 +441,7 @@ function stretch(){const{b,edge,lo,hi,S}=rs,q=colOf(b).getBoundingClientRect(),d
  if(to!==null)to=Math.max(0,Math.min(6,to));
  if(!edge&&to!==null&&(to<i||to>j)&&Math.abs(dy)<S*1.3)k=0; // ir de lado no cambia la hora por un pequeño desvío
  if(edge==='a')a=Math.max(lo,Math.min(z-30,a+k));else if(edge==='z')z=Math.min(hi,Math.max(a+30,z+k));else if(!edge){if(k>0)z=Math.min(hi,z+k);else a=Math.max(lo,a+k)}
- let bad=null;const ok=d=>free(d,a,z-a,b.id,b.rep)||(bad=d,false);
+ let bad=null;const ok=d=>free(d,a,z-a,b.id,b.rep,1,b.ex||[])||(bad=d,false);
  if(to!==null){if(edge==='r'&&to<j)j=Math.max(i,to);else if(edge==='l'&&to>i)i=Math.min(j,to);else if(edge!=='l'&&to>j)while(j<to&&ok(j+1))j++;else if(edge!=='r'&&to<i)while(i>to&&ok(i-1))i--}
  unSl();document.body.classList.add('es');const n=j-i+1,add=(d,n,c,t)=>{const e=document.createElement('div');e.className='sl '+c;e.style.cssText=`${st(b.c)};--n:${n};top:${(a-T0)/30*S}px;height:${(z-a)/30*S}px`;e.innerHTML=t;$('d'+d).append(e)};
  add(view==='d'?cur:i,n,'go '+(z-a<60?'lo ':'')+(n>1?'wd':''),`<b>${esc(b.name)}</b>${hh(a,z)}${n>1?', '+rng(i,n):''}`);if(bad!==null&&view==='w')add(bad,1,'bad','Ocupado');
@@ -440,7 +452,7 @@ function grown(drop){const g=rs;if(!g)return;rs=null;clearInterval(g.t);unSl();i
  mark();Object.assign(b,{start:a,dur:z-a,day:i,n});draw();
  say(`${n>1?cap(rng(i,n)):D[i]}, de ${hh(a,z)}${b.rep?', todas las semanas':''}${no?'. '+no:''}`)}
 let ef='';
-function open(b,draft,x=0,f=''){
+function open(b,draft,x=0,f='',uno=false){
  if(!draft&&enHoja()&&(!b||b.day===null))draft={fy:cur,fh:hueco(b?b.dur:60)};hojaB(false);$('f').classList.remove('mas');$('mo').setAttribute('aria-expanded',false);
  edit=b?b.id:null;const v=b||{name:'',c:6+items.length%7,dur:60,prio:2,pref:'x',day:null,start:null,rep:false};
  D.forEach((n,i)=>{const f=dt(plus(wk,i));$('fy').options[i+1].textContent=`${n} ${f.getDate()} ${m3(f.getMonth())}`});$('fr').value=v.rep?1:0;
@@ -449,7 +461,11 @@ function open(b,draft,x=0,f=''){
  $('tl').hidden=$('del').hidden=$('dup').hidden=false;$('tl').hidden=!!b;$('del').hidden=$('dup').hidden=!b;
  if(draft)for(const k in draft)k==='c'?setC(draft.c):$(k).value=draft[k];
  ef=b&&b.day!==null?f||diaDe(b,x):'';$('hl').hidden=!ef;if(ef){$('fz').checked=hecho(b,ef);$('hd').textContent=`Hecho el ${D[wd(ef)].toLowerCase()} ${dt(ef).getDate()}`}
+ $('ul').hidden=!(ef&&varios(b));$('fu').value='t';if(ef){$('fu').options[0].text=!b.rep?'Todos sus días':b.n>1?'Todos los días y semanas':'Todas las semanas';$('fu').options[1].text='Solo '+elDia(ef)}if(uno)$('fu').value='d';alcance();
  hour();$('dlg').showModal();$('dlg').scrollTop=0;$(!b||innerWidth>=900?'fn':'dt').focus({preventScroll:true})}
+// Alcance del cambio: todo el bloque, o solo el día tocado
+function alcance(){const u=!$('ul').hidden&&$('fu').value==='d',b=items.find(b=>b.id===edit);document.querySelector('#f .l-re').hidden=$('nl').hidden=u;if(u){$('fy').value=wd(ef);$('fs').value=1;$('fr').value=0}else if(b&&!$('ul').hidden){$('fy').value=b.day;$('fs').value=b.n;$('fr').value=b.rep?1:0}$('del').textContent=u?'Quitar este día':'Eliminar';return u}
+$('fu').onchange=()=>{alcance();hour()};
 $('mo').onclick=()=>{const v=$('f').classList.toggle('mas');$('mo').setAttribute('aria-expanded',v)};
 const hour=()=>$('fh').disabled=$('fy').value==='';
 $('tabs').innerHTML=D.map((n,d)=>`<button class="tab" id="t${d}" aria-label="${n}"><span class="d3">${n.slice(0,3)} </span><span class="d1">${d===2?'X':n[0]}</span><span id="f${d}"></span><small id="n${d}"></small><i class="pp" id="p${d}"></i></button>`).join('')+'<div id="ca" hidden></div>';
@@ -475,14 +491,16 @@ let pl=false;try{pl=localStorage.getItem(KEY+'-plegada')==='si'}catch{}fold(pl);
 $('fo').onfocus=()=>$('fo').scrollIntoView({block:'center'});$('fy').onchange=hour;$('add').onclick=()=>open();$('no').onclick=$('cz').onclick=()=>$('dlg').close();
 $('undo').onclick=()=>{if(!past.length)return;tmk=0;items=fix(JSON.parse(past.pop()));draw();say('Cambio deshecho')};
 $('clear').onclick=()=>{mark();const l=items.filter(b=>inWk(b)),x=l.some(b=>b.rep);l.forEach(b=>put(b,null,null));draw();say('Semana vacía. Los bloques están en la bandeja'+(x?', también los que se repetían':''))};
-$('del').onclick=()=>{mark();items=items.filter(b=>b.id!==edit);$('dlg').close();draw();say('Bloque eliminado')};
-$('dup').onclick=()=>{mark();const b=items.find(b=>b.id===edit);items.push({...b,id:nid++,day:null,start:null,wk:null,he:[]});$('dlg').close();draw();say('Copia en la bandeja')};
+$('del').onclick=()=>{mark();if(!$('ul').hidden&&$('fu').value==='d'){quitaDia(items.find(b=>b.id===edit),ef);$('dlg').close();draw();return say(`Quitado solo ${elDia(ef)}`)}items=items.filter(b=>b.id!==edit);$('dlg').close();draw();say('Bloque eliminado')};
+$('dup').onclick=()=>{mark();const b=items.find(b=>b.id===edit);items.push({...b,id:nid++,day:null,start:null,wk:null,he:[],ex:[]});$('dlg').close();draw();say('Copia en la bandeja')};
 $('f').onsubmit=e=>{e.preventDefault();const name=$('fn').value.trim();if(!name){$('err').textContent='Escribe un nombre para la actividad.';return}
  const day=$('fy').value===''?null:+$('fy').value,start=day===null?null:+$('fh').value,dur=+$('fd').value,rep=$('fr').value==='1',n=+$('fs').value;
  if(day!==null&&day+n>7){$('err').textContent=day===6?'El domingo termina la semana: elige un solo día o empieza antes.':`Desde el ${D[day].toLowerCase()} caben como mucho ${7-day} días, hasta el domingo.`;return}
+ if(!$('ul').hidden&&$('fu').value==='d'){mark();const c=separa(items.find(b=>b.id===edit),ef);if(day!==null&&!free(day,start,dur,c.id)){const o=hit(day,start,dur,c.id,false);atras();$('err').textContent=o?`No cabe ahí: choca con «${o.name}», de ${hh(o.start,o.start+o.dur)}.`:'Se sale de tu horario, de '+hh(T0,T1)+'.';return}
+  const av=$('fa').value===''?null:+$('fa').value;Object.assign(c,{name,c:getC(),dur,prio:+$('fp').value,pref:$('ff').value,day,start,note:$('fo').value.trim(),av,wk:day===null?null:wk,he:$('fz').checked&&day===wd(ef)?[ef]:[]});if(day!==null)cur=day;$('dlg').close();draw();say(`Cambiado solo ${elDia(ef)}`);return}
  if(day!==null&&!free(day,start,dur,edit,rep,n)){$('err').textContent=rep?'No cabe ahí: choca con otro bloque en alguna semana o se sale de tu horario, de '+hh(T0,T1)+'.':'No cabe ahí: choca con otro bloque o se sale de tu horario, de '+hh(T0,T1)+'.';return}
  mark();const v={name,c:getC(),dur,prio:+$('fp').value,pref:$('ff').value,day,start,n,note:$('fo').value.trim(),av:$('fa').value===''?null:+$('fa').value,rep,wk:day===null||rep?null:wk};
- if(edit!==null){const b=items.find(b=>b.id===edit);Object.assign(b,v);if(ef&&hecho(b,ef)!==$('fz').checked)b.he=$('fz').checked?[...b.he||[],ef]:b.he.filter(g=>g!==ef)}else{const q=+$('ft').value;for(let i=0;i<q;i++)items.push({...v,id:nid++,...(i?{day:null,start:null,wk:null}:{})})}
+ if(edit!==null){const b=items.find(b=>b.id===edit);v.ex=day===null?[]:corre(b.ex,b.day!==null&&b.n===n?day-b.day:0);Object.assign(b,v);if(ef&&hecho(b,ef)!==$('fz').checked)b.he=$('fz').checked?[...b.he||[],ef]:b.he.filter(g=>g!==ef)}else{const q=+$('ft').value;for(let i=0;i<q;i++)items.push({...v,id:nid++,...(i?{day:null,start:null,wk:null}:{})})}
  if(day!==null)cur=day;$('dlg').close();draw();if(v.av!==null)pedir(day===null)};
 document.addEventListener('click',e=>{if(Date.now()<mute)return;const p=e.target.closest('.pc'),t=e.target.closest('.tab');
  if(e.target.closest('#aj'))return;if(e.target.closest('#msg,#mm,#mas'))return;if(p&&(multi||e.ctrlKey||e.metaKey||e.shiftKey)){if(!multi)choose();toggle(+p.dataset.id)}else if(p&&e.target.closest('.ck')){const b=items.find(b=>b.id===+p.dataset.id);mark();hacer(b,e.target.closest('.ck').dataset.ck);draw()}else if(p)open(items.find(b=>b.id===+p.dataset.id),null,e.detail?e.clientX:0);else if(t){show(+t.id[1]);if(view==='w'){view='d';period()}}});
@@ -498,17 +516,20 @@ function move(){const g=drag;if(g.mv)document.body.classList.add(enHoja()?'sd':'
  if(el?.closest('aside,#bn')){g.to='tray';return}if(!d)return;
  if(g.grp){const l=g.grp,ids=new Set(l.map(b=>b.id)),cl=(v,a,z)=>Math.max(a,Math.min(z,v)),q=d.getBoundingClientRect(),
    dd=cl((view==='d'?cur:dayAt(g.x))-g.of-g.b.day,-Math.min(...l.map(b=>b.day)),7-Math.max(...l.map(b=>b.day+b.n))),dm=cl(T0+Math.round((g.y-g.gy-q.top)/g.S)*30-g.b.start,T0-Math.min(...l.map(b=>b.start)),T1-Math.max(...l.map(b=>b.start+b.dur)));
-  let no=null;for(const b of l){const t=b.day+dd,h=hit(t,b.start+dm,b.dur,ids,b.rep,b.n);if(h&&!no)no=[h,b];const c=view==='d'?cur:t;if(view==='d'&&!(t<=cur&&cur<t+b.n))continue;
+  let no=null;for(const b of l){const t=b.day+dd,h=hit(t,b.start+dm,b.dur,ids,b.rep,b.n,corre(b.ex,dd));if(h&&!no)no=[h,b];const c=view==='d'?cur:t;if(view==='d'&&!(t<=cur&&cur<t+b.n))continue;
    const e=document.createElement('div');e.className='sl '+(h?'bad ':'')+(b.n>1?'wd':'');e.style.cssText=`--n:${b.n};top:${(b.start+dm-T0)/30*g.S}px;height:${b.dur/30*g.S}px`;e.textContent=h?'Ocupado':hm(b.start+dm);$('d'+c).append(e);g.sls.push(e)}
   g.to=[dd,dm,!no,no];return}
  const r=d.getBoundingClientRect(),s=Math.max(T0,Math.min(T1-g.b.dur,T0+Math.round((g.y-g.gy-r.top)/g.S)*30)),at=view==='d'?cur:dayAt(g.x),n=g.b.n,to=Math.max(0,Math.min(7-n,at-g.of)),ok=free(to,s,g.b.dur,g.b.id,g.b.rep,n);
  g.to=[to,s,ok];g.sl.className=(ok?'':'bad ')+(n>1?'wd':'');g.sl.style.setProperty('--n',n);g.sl.textContent=ok?hm(s)+(n>1?', '+rng(to,n):''):'Ocupado';g.sl.style.top=(s-T0)/30*g.S+'px';g.sl.style.height=g.b.dur/30*g.S+'px';$('d'+(view==='d'?at:to)).append(g.sl)}
 function end(drop){const g=drag;drag=null;if(!g)return;document.body.classList.remove('dr','x');if(document.body.classList.contains('sd'))hojaB(false);clearTimeout(g.w);clearTimeout(g.h);g.el.classList.remove('hold');if(!g.on)return;clearInterval(g.t);g.gh.remove();g.sl.remove();g.sls.forEach(e=>e.remove());g.el.classList.remove('off');document.querySelectorAll('.off').forEach(e=>e.classList.remove('off'));mute=Date.now()+350;
  if(drop&&!g.mv&&multi)return toggle(g.b.id);
- if(drop&&g.to&&g.mv&&g.grp){const l=g.grp;if(g.to==='tray')return $('sq').click();const[dd,dm,ok,no]=g.to;if(!ok){const f=!no[0].rep&&no[0].wk!==wk?dt(plus(no[0].wk,no[0].day)):null;return say(`No caben juntos: «${no[1].name}» choca con «${no[0].name}»${f?` el ${f.getDate()} de ${ME[f.getMonth()]}`:''}`)}if(!dd&&!dm)return;mark();l.forEach(b=>{b.day+=dd;b.start+=dm});draw();return say(l.length+' bloques movidos'+(l.some(b=>b.rep)?'. Los que se repiten cambian en todas las semanas':''))}
+ if(drop&&g.to&&g.mv&&g.grp){const l=g.grp;if(g.to==='tray')return $('sq').click();const[dd,dm,ok,no]=g.to;if(!ok){const f=!no[0].rep&&no[0].wk!==wk?dt(plus(no[0].wk,no[0].day)):null;return say(`No caben juntos: «${no[1].name}» choca con «${no[0].name}»${f?` el ${f.getDate()} de ${ME[f.getMonth()]}`:''}`)}if(!dd&&!dm)return;mark();l.forEach(b=>{b.ex=corre(b.ex,dd);b.day+=dd;b.start+=dm});draw();return say(l.length+' bloques movidos'+(l.some(b=>b.rep)?'. Los que se repiten cambian en todas las semanas':''))}
  if(!drop||!g.to||!g.mv)return;if(g.to==='tray'){if(g.b.day!==null){mark();put(g.b,null,null);draw()}return}
  if(!g.to[2]){const o=hit(g.to[0],g.to[1],g.b.dur,g.b.id,g.b.rep,g.b.n),f=o&&!o.rep&&o.wk!==wk?dt(plus(o.wk,o.day)):null;
-  say(!o?'Ese hueco está ocupado':f?`Este bloque se repite y choca con «${o.name}» el ${f.getDate()} de ${ME[f.getMonth()]}`:`Ese hueco lo ocupa «${o.name}»`);return}mark();put(g.b,g.to[0],g.to[1]);if(!cov(g.b,cur))cur=g.to[0];draw();if(g.b.rep)say('Colocado en todas las semanas')}
+  say(!o?'Ese hueco está ocupado':f?`Este bloque se repite y choca con «${o.name}» el ${f.getDate()} de ${ME[f.getMonth()]}`:`Ese hueco lo ocupa «${o.name}»`);return}const era=g.b.day,vs=varios(g.b),f0=vs?plus(wk,era+g.of):'',id=g.b.id;if(era===g.to[0]&&g.b.start===g.to[1])return;mark();put(g.b,g.to[0],g.to[1]);if(!cov(g.b,cur))cur=g.to[0];draw();
+ if(!vs)return g.b.rep&&say('Colocado en todas las semanas');
+ say(g.b.rep?'Cambiado en todas las semanas':'Cambiado en todos sus días');const u=document.createElement('button');u.textContent=`Solo ${elDia(f0)}`;$('msg').prepend(u);u.before($('msg').childNodes[1]);
+ u.onclick=()=>{if(!past.length)return;atras();mark();const c=separa(items.find(b=>b.id===id),f0),d=g.to[0]+g.of;if(!free(d,g.to[1],c.dur,c.id)){atras();draw();return say('No cabe solo ese día: choca con otro bloque. Todo queda como estaba')}put(c,d,g.to[1]);cur=d;draw();say(`Cambiado solo ${elDia(f0)}`)}}
 document.addEventListener('pointerdown',e=>{const hd=e.target.closest('.hd');if(hd&&sel!==null&&!e.button&&!rs){shut();e.preventDefault();return grow(items.find(b=>b.id===sel),e.clientX,e.clientY,e.pointerId,hd.dataset.h)}
  if(sel!==null&&$('mn').hidden&&!e.target.closest('#msg'))noSel();
  if(!e.target.closest('#mn')&&!$('mn').hidden){shut();mute=Date.now()+350;if(e.pointerType!=='touch')mute=Date.now()+200}
@@ -562,7 +583,7 @@ $('tema').onchange=()=>{tema();try{localStorage.setItem(KEY+'-tema',$('tema').va
 // Resumen: horas de cada actividad en una semana, sumando los bloques con el mismo nombre
 let rw=null;
 function resumen(){const l=items.filter(b=>inWk(b,rw)),G=new Map();let tot=0,he=0;
- for(const b of l){const k=b.name.trim().toLowerCase(),m=b.dur*b.n,q=fechas(b,rw).filter(f=>hecho(b,f)).length;tot+=m;he+=q*b.dur;const g=G.get(k)||G.set(k,{n:b.name,m:0,v:0,h:0,q:0,c:{}}).get(k);g.h+=q*b.dur;g.q+=q;g.m+=m;g.v+=b.n;g.c[b.c]=(g.c[b.c]||0)+m}
+ for(const b of l){const k=b.name.trim().toLowerCase(),fs=fechas(b,rw),m=b.dur*fs.length,q=fs.filter(f=>hecho(b,f)).length;if(!m)continue;tot+=m;he+=q*b.dur;const g=G.get(k)||G.set(k,{n:b.name,m:0,v:0,h:0,q:0,c:{}}).get(k);g.h+=q*b.dur;g.q+=q;g.m+=m;g.v+=fs.length;g.c[b.c]=(g.c[b.c]||0)+m}
  const L=[...G.values()].sort((a,b)=>b.m-a.m||a.n.localeCompare(b.n)),mx=L[0]?.m||1,a=dt(rw),z=dt(plus(rw,6)),s=items.filter(b=>b.day===null).length;
  $('rp').textContent=`${a.getDate()} ${a.getMonth()===z.getMonth()?'':m3(a.getMonth())+' '}al ${z.getDate()} ${m3(z.getMonth())} ${z.getFullYear()}`;
  $('rt').innerHTML=L.length?`<strong>${du(tot)}</strong> en ${L.length===1?'1 actividad':L.length+' actividades'}<small>${he?`${du(he)} hechas, ${Math.round(he/tot*100)||'menos de 1'} %`:'Aún no has marcado nada como hecho.'}</small>`:'No hay bloques colocados en esta semana.';
@@ -581,7 +602,7 @@ const PD={ // mismos patrones del modo para daltónicos, en una franja de 9 px
  12:(g,h)=>{g.fillRect(4,0,2,h);for(let y=0;y<h;y+=10)g.fillRect(0,y,9,2)},
  x:(g,h)=>{for(let y=4;y<h;y+=8){g.beginPath();g.arc(4.5,y,2.5,0,7);g.fill()}}};
 function image(tipo='image/png'){
- const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim(),dal=$('dal').checked,l=items.filter(b=>inWk(b)),F='Geist,system-ui,sans-serif';
+ const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim(),dal=$('dal').checked,l=items.filter(b=>inWk(b)).flatMap(b=>tramos(b)),F='Geist,system-ui,sans-serif';
  let a=Math.floor(Math.min(540,...l.map(b=>b.start))/60)*60,z=Math.ceil(Math.max(1080,...l.map(b=>b.start+b.dur))/60)*60;
  const W=1600,M=40,L=70,H=36,top=168,cw=(W-2*M-L)/7,X=d=>M+L+d*cw,Yy=m=>top+(m-a)/30*H,ht=Yy(z)+M,c=document.createElement('canvas');c.width=W*2;c.height=ht*2;
  const g=c.getContext('2d');g.scale(2,2);g.fillStyle=v('--bg');g.fillRect(0,0,W,ht);
